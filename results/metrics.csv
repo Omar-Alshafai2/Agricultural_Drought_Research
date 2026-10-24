@@ -1,0 +1,29 @@
+target_region,regime,model,adaptation_pct,mae,rmse,r,precision,recall,f1,csi,brier_score,ece
+EA,In-Region Baseline,Climatology,100,1.1687,1.4349,0.0,0.0,0.0,0.0,0.0,0.2875,0.2255
+EA,In-Region Baseline,Persistence,100,0.5487,0.7147,0.8523,0.8889,0.8889,0.8889,0.8,0.0952,0.1647
+EA,In-Region Model,Ridge Regression,100,0.4794,0.631,0.8846,0.9024,0.8222,0.8605,0.7551,0.105,0.19
+EA,Zero-Shot Transfer,Ridge Regression,0,0.4821,0.6309,0.8872,0.9231,0.8,0.8571,0.75,0.1055,0.1913
+EA,Few-Shot Adaptation (5%),Ridge Regression,5,0.4825,0.6323,0.8871,0.9231,0.8,0.8571,0.75,0.1059,0.1988
+EA,Few-Shot Adaptation (10%),Ridge Regression,10,0.4821,0.6317,0.8871,0.9231,0.8,0.8571,0.75,0.1056,0.1914
+EA,Few-Shot Adaptation (25%),Ridge Regression,25,0.4828,0.6322,0.8872,0.9231,0.8,0.8571,0.75,0.1058,0.1988
+NA,In-Region Baseline,Climatology,100,0.9321,1.2425,0.0,0.0,0.0,0.0,0.0,0.2336,0.1436
+NA,In-Region Baseline,Persistence,100,0.4931,0.6715,0.837,0.8889,0.8889,0.8889,0.8,0.0881,0.1808
+NA,In-Region Model,Ridge Regression,100,0.4116,0.5678,0.8795,0.9394,0.8611,0.8986,0.8158,0.0917,0.2216
+NA,Zero-Shot Transfer,Ridge Regression,0,0.439,0.611,0.8585,0.9677,0.8333,0.8955,0.8108,0.0972,0.2271
+NA,Few-Shot Adaptation (5%),Ridge Regression,5,0.4387,0.6106,0.8586,0.9677,0.8333,0.8955,0.8108,0.0971,0.2271
+NA,Few-Shot Adaptation (10%),Ridge Regression,10,0.4379,0.6109,0.8584,0.9677,0.8333,0.8955,0.8108,0.097,0.2266
+NA,Few-Shot Adaptation (25%),Ridge Regression,25,0.4385,0.6119,0.8589,0.9677,0.8333,0.8955,0.8108,0.097,0.2265
+SA,In-Region Baseline,Climatology,100,0.8611,1.0968,0.0,0.0,0.0,0.0,0.0,0.2096,0.1043
+SA,In-Region Baseline,Persistence,100,0.5281,0.6534,0.8138,0.7812,0.7812,0.7812,0.641,0.1015,0.1575
+SA,In-Region Model,Ridge Regression,100,0.4425,0.57,0.8481,0.88,0.6875,0.7719,0.6286,0.1068,0.1747
+SA,Zero-Shot Transfer,Ridge Regression,0,0.4523,0.5812,0.842,0.88,0.6875,0.7719,0.6286,0.1066,0.189
+SA,Few-Shot Adaptation (5%),Ridge Regression,5,0.4521,0.5809,0.8422,0.88,0.6875,0.7719,0.6286,0.1066,0.1886
+SA,Few-Shot Adaptation (10%),Ridge Regression,10,0.4517,0.5803,0.8425,0.88,0.6875,0.7719,0.6286,0.1064,0.1883
+SA,Few-Shot Adaptation (25%),Ridge Regression,25,0.4518,0.5813,0.8422,0.88,0.6875,0.7719,0.6286,0.1062,0.1882
+SH,In-Region Baseline,Climatology,100,0.6894,0.8299,0.0,0.0,0.0,0.0,0.0,0.0304,0.1742
+SH,In-Region Baseline,Persistence,100,0.477,0.6353,0.3874,0.0,0.0,0.0,0.0,0.04,0.1815
+SH,In-Region Model,Ridge Regression,100,0.4223,0.5481,0.4907,0.0,0.0,0.0,0.0,0.0447,0.1995
+SH,Zero-Shot Transfer,Ridge Regression,0,0.4628,0.5765,0.5019,0.0,0.0,0.0,0.0,0.0468,0.1982
+SH,Few-Shot Adaptation (5%),Ridge Regression,5,0.4574,0.5711,0.5044,0.0,0.0,0.0,0.0,0.0464,0.1979
+SH,Few-Shot Adaptation (10%),Ridge Regression,10,0.4536,0.5682,0.5062,0.0,0.0,0.0,0.0,0.0461,0.1978
+SH,Few-Shot Adaptation (25%),Ridge Regression,25,0.4502,0.5659,0.5071,0.0,0.0,0.0,0.0,0.0458,0.1973

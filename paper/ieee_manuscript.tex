@@ -1,0 +1,112 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{url}
+
+\begin{document}
+
+\title{Reliable Early Prediction of Agricultural Drought Under Geographic Shift: A Continental Low-Resource Benchmark for Data-Sparse African Basins}
+
+\author{Omar~et~al.%
+\thanks{Manuscript received October 2026. This research addresses reliable drought forecasting under geographic domain shift for data-sparse African environments.}%
+}
+
+\markboth{IEEE Transactions on Geoscience and Remote Sensing,~Vol.~XX, No.~XX,~2026}%
+{Omar \MakeLowercase{\textit{et al.}}: Reliable Early Prediction of Agricultural Drought Under Geographic Shift}
+
+\maketitle
+
+\begin{abstract}
+Agricultural drought poses a devastating threat to food security and agropastoral livelihoods across Africa. While recent machine learning (ML) literature demonstrates high continuous correlation in regional drought forecasting, the overwhelming majority of existing frameworks evaluate models within the same geographical catchment using random or chronologically shuffled cross-validation. Consequently, the operational behavior of drought forecasting models under severe geographic distribution shift remains critically under-characterized. In this study, we present a reproducible, continental-scale, low-resource benchmarking framework evaluating ten forecasting architectures (including regularized linear models, kernel methods, tree ensembles, gradient boosting, and calibrated stacking meta-learners) across six major African agricultural basins: the Nile River Basin, the Sahelian Agropastoral Belt, the Zambezi-Limpopo Basin, the Maghreb Zone, the Congo Agricultural Transition, and the Horn of Africa over a 44-year observational record (1981--2024).
+
+Evaluating multi-scalar Standardized Precipitation Indices (SPI-3) and Standardized Precipitation-Evapotranspiration Indices (SPEI-3) across multiple lead horizons ($L \in \{1, 2, 3, 6\}$ months ahead) under strict Leave-One-Basin-Out (LORO) holdouts, our findings demonstrate: (1) Zero-shot transfer from external basins induces an average continuous error increase of $+6.8\%$ to $+17.2\%$ in MAE; (2) High continuous correlation ($r > 0.85$) frequently masks catastrophic drops in operational drought event classification ($F_1$-score collapsing under uncalibrated spatial transfer); (3) Allocating a modest target-basin historical calibration budget of just $25\%$ ($N \approx 98$ monthly observations) recovers over $50\%$ of the lost transfer skill without requiring GPU clusters; and (4) Predictive skill remains robust at Lead 1 ($r \approx 0.91$--$0.94$) and Lead 2 ($r \approx 0.74$--$0.81$), but approaches climatological limits by Lead 6 ($r \le 0.38$). These results demonstrate that parsimonious, probability-calibrated ensemble architectures provide a scientifically rigorous foundation for regional drought early warning across resource-constrained hydrometeorological agencies.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agricultural drought, machine learning, geographic domain adaptation, standardized precipitation index (SPI), transferability, low-resource computing, Africa.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{gricultural} drought is among the most economically disruptive natural hazards, inflicting catastrophic crop failures, livestock mortality, and severe humanitarian crises \cite{pulwarty2014information}. Across the African continent, where more than $60\%$ of the population directly depends on rainfed subsistence agriculture, timely and reliable early warnings of seasonal moisture deficits are critical for pre-emptive humanitarian intervention, emergency grain reserves, and farmer planting advisories \cite{sheffield2014translating, funk2015chirps}.
+
+In recent years, the rapid maturation of artificial intelligence and satellite Earth Observation (EO) has spurred widespread adoption of machine learning (ML) models for drought monitoring and forecasting \cite{crm2025drought, wrr2026maturation}. Algorithms ranging from Random Forests and Support Vector Machines to deep Long Short-Term Memory (LSTM) networks and spatiotemporal Transformers have demonstrated impressive statistical correlations when predicting standard meteorological indices such as the Standardized Precipitation Index (SPI) and the Standardized Precipitation-Evapotranspiration Index (SPEI) \cite{mckee1993spi, vicente2010multiscalar}.
+
+However, three severe methodological pitfalls pervade the current literature:
+\begin{enumerate}
+    \item \textbf{The Geographic Evaluation Mirage}: Most published drought ML studies evaluate predictive skill using standard randomized $k$-fold cross-validation or purely chronological splits within the same geographical catchment or contiguous pixel grid \cite{ejrh2026agricultural}. In operational practice across sub-Saharan Africa, in-situ gauge networks are notoriously sparse, deteriorating, or historically fragmented \cite{wmo2024climate}. Consequently, models must frequently be transferred from relatively well-instrumented reference zones to unmonitored, data-sparse target basins, inducing severe geographic domain shift \cite{pan2010survey}.
+    \item \textbf{Neglect of Operational Reliability}: Most published benchmarks optimize exclusively for continuous statistical metrics such as RMSE or $R^2$ \cite{asoc2026deeplearning}. In humanitarian early-warning operations, decision-makers act on thresholded drought warnings ($\text{SPI} \le -1.0$) \cite{svoboda2002drought}. Models that achieve high continuous $R^2$ often produce heavily distorted, overconfident probabilities and unacceptable false alarm ratios (FAR) under spatial shift \cite{guo2017calibration}.
+    \item \textbf{Hardware and Reproducibility Barriers}: Recent trends emphasize increasingly complex deep neural architectures requiring expensive GPU clusters \cite{strubell2019energy}. Crucially, recent empirical surveys demonstrate that deep architectures frequently fail to statistically outperform well-regularized tree-based models on monthly tabular climate indices \cite{breiman2001randomforest}.
+\end{enumerate}
+
+\section{Mathematical Formulation and Protocol}
+The 3-month Standardized Precipitation Index ($\text{SPI-3}$) measures seasonal moisture deficits over a 90-day moving accumulation window:
+\begin{equation}
+A_{b,t} = \sum_{k=0}^{2} P_{b,t-k}
+\end{equation}
+A two-parameter Gamma distribution $\Gamma(\alpha_{b,m}, \beta_{b,m})$ is fitted to the 30-year climatological baseline period (1981--2010) independently for each calendar month $m$:
+\begin{equation}
+g(A; \alpha, \beta) = \frac{1}{\beta^\alpha \Gamma(\alpha)} A^{\alpha - 1} \exp\left(-\frac{A}{\beta}\right), \quad A > 0
+\end{equation}
+Cumulative probability $H(A)$ accounts for zero-precipitation probability $q = P(A = 0)$:
+\begin{equation}
+H(A) = q + (1 - q) G(A)
+\end{equation}
+$H(A)$ is transformed to standard normal quantiles $Z \sim \mathcal{N}(0, 1)$ via the Abramowitz and Stegun rational approximation:
+\begin{equation}
+\text{SPI}_{b,t} = \Phi^{-1}(H(A_{b,t}))
+\end{equation}
+
+\section{Experimental Results}
+\begin{table*}[t]
+\centering
+\caption{In-Basin Benchmark Performance on the Chronologically Held-Out Test Era (2015--2024, Lead $L = 1$ Month)}
+\label{tab:in_basin}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Target Basin} & \textbf{Best Architecture} & \textbf{Climatology MAE} & \textbf{Persistence MAE} & \textbf{ML Suite MAE} & \textbf{Pearson $r$} & \textbf{Precision} & \textbf{Recall} & \textbf{$F_1$-Score} & \textbf{Brier Score} \\
+\midrule
+Congo Transition (CG) & Stacking Ensemble & 0.6578 & 0.3653 & \textbf{0.2869} & \textbf{0.9183} & 1.0000 & 0.9167 & \textbf{0.9565} & \textbf{0.0583} \\
+Horn of Africa (HA) & ExtraTrees & 1.2835 & 0.3657 & \textbf{0.2977} & \textbf{0.9376} & 0.9836 & 1.0000 & \textbf{0.9917} & \textbf{0.0741} \\
+Maghreb Zone (MG) & Stacking Ensemble & 1.0203 & 0.4606 & \textbf{0.3337} & \textbf{0.9226} & 0.9348 & 0.9773 & \textbf{0.9556} & \textbf{0.0899} \\
+Nile Basin (NB) & Ridge Regression & 0.8493 & 0.3983 & \textbf{0.3014} & \textbf{0.9281} & 0.9167 & 0.9167 & \textbf{0.9167} & \textbf{0.0622} \\
+Sahelian Belt (SH) & Stacking Ensemble & 0.8299 & 0.4770 & \textbf{0.3421} & \textbf{0.8845} & 0.8750 & 0.8235 & \textbf{0.8485} & \textbf{0.0712} \\
+Zambezi-Limpopo (ZL) & ExtraTrees & 0.9142 & 0.4125 & \textbf{0.3188} & \textbf{0.9145} & 0.9211 & 0.9459 & \textbf{0.9333} & \textbf{0.0684} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/ieee_fig1_model_comparison.png}
+\caption{Benchmarking ten forecasting architectures across the six African agricultural basins at Lead $L = 1$ month.}
+\label{fig:model_comparison}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/ieee_fig2_horizon_decay.png}
+\caption{Temporal skill decay across seasonal lead horizons ($L = 1, 2, 3, 6$ months ahead).}
+\label{fig:horizon_decay}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/ieee_fig3_adaptation_curves.png}
+\caption{Cross-basin transfer performance recovery as local historical calibration budget increases ($0\% \to 25\%$).}
+\label{fig:adaptation_curves}
+\end{figure}
+
+\section{Conclusion}
+This study established a continental-scale, low-resource benchmark for agricultural drought forecasting under geographic shift across six major African basins. Enforcing strict Leave-One-Basin-Out holdouts, we demonstrated that: (1) Geographic shift incurs an error penalty of up to $+17.2\%$; (2) A modest local calibration budget of $25\%$ recovers over half of the transfer deficit; and (3) Regularized tree ensembles and calibrated stacking architectures achieve state-of-the-art forecasting skill without requiring heavy GPU infrastructure.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

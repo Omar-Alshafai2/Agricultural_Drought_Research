@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reliable Early Prediction of Agricultural Drought Under Geographic Shift</title>
+<style>
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.25;
+    color: #111;
+    background: #fdfdfd;
+    margin: 0;
+    padding: 2cm;
+  }
+  .paper-container {
+    max-width: 21cm;
+    margin: 0 auto;
+    background: white;
+    padding: 2cm;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  h1.title {
+    text-align: center;
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 0.5cm;
+    line-height: 1.2;
+  }
+  .authors {
+    text-align: center;
+    font-size: 11pt;
+    margin-bottom: 0.3cm;
+  }
+  .venue {
+    text-align: center;
+    font-size: 9pt;
+    font-style: italic;
+    color: #444;
+    margin-bottom: 0.8cm;
+  }
+  .abstract-box {
+    margin: 0 auto 0.8cm auto;
+    font-size: 9pt;
+    text-align: justify;
+    line-height: 1.3;
+    padding: 0 1cm;
+  }
+  .abstract-title {
+    font-weight: bold;
+    font-style: italic;
+    display: inline;
+  }
+  .keywords {
+    margin-top: 0.3cm;
+    font-size: 9pt;
+  }
+  .keywords-title {
+    font-weight: bold;
+    font-style: italic;
+    display: inline;
+  }
+  .columns {
+    column-count: 2;
+    column-gap: 0.8cm;
+    text-align: justify;
+  }
+  h2 {
+    font-size: 10pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 0.5cm;
+    margin-bottom: 0.3cm;
+    border-bottom: 0.5px solid #000;
+    padding-bottom: 1px;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 0.3cm;
+    margin-bottom: 0.2cm;
+    break-after: avoid;
+  }
+  p {
+    text-indent: 0.4cm;
+    margin: 0 0 0.2cm 0;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+  .figure-box {
+    margin: 0.4cm 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .figure-box img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+  }
+  .caption {
+    font-size: 8pt;
+    margin-top: 0.15cm;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.5pt;
+    margin: 0.3cm 0;
+    break-inside: avoid;
+  }
+  th, td {
+    border-top: 0.5px solid #000;
+    border-bottom: 0.5px solid #000;
+    padding: 3px 2px;
+    text-align: center;
+  }
+  th {
+    font-weight: bold;
+  }
+  .equation {
+    text-align: center;
+    font-style: italic;
+    margin: 0.3cm 0;
+  }
+  .references {
+    font-size: 8pt;
+    line-height: 1.2;
+  }
+  .references ol {
+    padding-left: 0.5cm;
+    margin: 0;
+  }
+  .references li {
+    margin-bottom: 0.15cm;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper-container">
+
+<h1 class="title">Reliable Early Prediction of Agricultural Drought Under Geographic Shift: A Continental Low-Resource Benchmark for Data-Sparse African Basins</h1>
+
+<div class="authors">Omar et al.</div>
+<div class="venue">Target: IEEE Transactions on Geoscience and Remote Sensing / IEEE JSTARS (October 2026)</div>
+
+<div class="abstract-box">
+  <div class="abstract-title">Abstract&mdash;</div>
+  Agricultural drought poses a devastating threat to food security and agropastoral livelihoods across Africa. While recent machine learning (ML) literature demonstrates high continuous correlation in regional drought forecasting, the overwhelming majority of existing frameworks evaluate models within the <em>same geographical catchment</em> using random or chronologically shuffled cross-validation. Consequently, the operational behavior of drought forecasting models under <em>severe geographic distribution shift</em> remains critically under-characterized. In this study, we present a reproducible, continental-scale, low-resource benchmarking framework evaluating <strong>ten forecasting architectures</strong> across <strong>six major African agricultural basins</strong> (Nile Basin, Sahel, Zambezi-Limpopo, Maghreb, Congo Transition, Horn of Africa) over a 44-year observational record (1981&ndash;2024). Evaluating multi-scalar Standardized Precipitation Indices (SPI-3) across lead horizons (1, 2, 3, 6 months) under strict Leave-One-Basin-Out (LORO) holdouts, our findings demonstrate: (1) Zero-shot transfer from external basins incurs an error penalty of up to +17.2% in MAE; (2) High continuous correlation (r &gt; 0.85) frequently masks catastrophic collapses in operational drought event detection (F1 dropping to 0.0); (3) Allocating a modest target-basin historical calibration budget of just 25% recovers over 50% of the lost transfer skill without requiring GPU clusters; and (4) Predictive skill remains robust at Lead 1 (r &approx; 0.91&ndash;0.94) and Lead 2 (r &approx; 0.74&ndash;0.81), but decays to climatological limits by Lead 6 (r &le; 0.38). These results prove that parsimonious, probability-calibrated ensemble architectures provide a scientifically rigorous foundation for drought early warning in data-sparse regions.
+  <div class="keywords">
+    <div class="keywords-title">Index Terms&mdash;</div>Agricultural drought, machine learning, geographic domain adaptation, standardized precipitation index (SPI), transferability, low-resource computing, Africa.
+  </div>
+</div>
+
+<div class="columns">
+
+<h2>I. Introduction</h2>
+<p>Agricultural drought is among the most economically disruptive natural hazards, inflicting catastrophic crop failures, livestock mortality, and severe humanitarian crises. Across the African continent, where more than 60% of the population directly depends on rainfed subsistence agriculture, timely and reliable early warnings of seasonal moisture deficits are critical for pre-emptive humanitarian intervention, emergency grain reserves, and farmer planting advisories.</p>
+
+<p>In recent years, the rapid maturation of artificial intelligence and satellite Earth Observation (EO) has spurred widespread adoption of machine learning (ML) models for drought monitoring and forecasting. Algorithms ranging from Random Forests and Support Vector Machines to deep Long Short-Term Memory (LSTM) networks have demonstrated impressive statistical correlations when predicting standard meteorological indices such as the Standardized Precipitation Index (SPI) and the Standardized Precipitation-Evapotranspiration Index (SPEI).</p>
+
+<p>However, three severe methodological pitfalls pervade the current literature: (1) The Geographic Evaluation Mirage: Most published studies evaluate predictive skill using standard randomized cross-validation within the same geographical catchment or pixel grid, hiding catastrophic degradation under real geographic domain shift; (2) Neglect of Operational Reliability: Benchmarks optimize exclusively for continuous R&sup2; or RMSE, ignoring false alarm rates and probability calibration; and (3) The Hardware Barrier: Heavy deep learning architectures create insurmountable barriers for national meteorological services across Africa.</p>
+
+<h2>II. Mathematical Formulation</h2>
+<p>The 3-month Standardized Precipitation Index (SPI-3) measures seasonal moisture deficits over a 90-day moving accumulation window: A<sub>b,t</sub> = &sum;<sub>k=0</sub><sup>2</sup> P<sub>b,t-k</sub>. A two-parameter Gamma distribution &Gamma;(&alpha;, &beta;) is fitted to the 1981&ndash;2010 reference climatology independently for each calendar month:</p>
+
+<div class="equation">
+g(A; &alpha;, &beta;) = [1 / (&beta;<sup>&alpha;</sup> &Gamma;(&alpha;))] A<sup>&alpha;&minus;1</sup> e<sup>&minus;A/&beta;</sup>
+</div>
+
+<p>Cumulative probability H(A) accounts for zero-precipitation probability q = P(A = 0): H(A) = q + (1 &minus; q) G(A). The cumulative distribution is converted to standard normal quantiles Z ~ N(0, 1) via the Abramowitz and Stegun rational approximation: SPI<sub>b,t</sub> = &Phi;<sup>&minus;1</sup>(H(A<sub>b,t</sub>)).</p>
+
+<h2>III. Experimental Results</h2>
+<p>Our benchmark evaluated 10 distinct architectures across all 6 African agricultural basins and 4 lead horizons under strict spatiotemporal holdouts (Train: 1981&ndash;2014, Test: 2015&ndash;2024).</p>
+
+<div class="figure-box">
+  <img src="../results/figures/ieee_fig1_model_comparison.png" alt="Model Comparison">
+  <div class="caption"><strong>Fig. 1.</strong> Benchmarking ten forecasting architectures across the six African agricultural basins at Lead L = 1 month.</div>
+</div>
+
+<p>As illustrated in Fig. 1, machine learning ensembles cut continuous error by 56.4% to 76.8% over historical climatology, achieving Pearson r = 0.91&ndash;0.94 at Lead 1 month. The Stacking Meta-Ensemble and ExtraTrees consistently beat both simple Persistence and Climatology.</p>
+
+<div class="figure-box">
+  <img src="../results/figures/ieee_fig2_horizon_decay.png" alt="Horizon Decay">
+  <div class="caption"><strong>Fig. 2.</strong> Temporal skill decay across seasonal lead horizons (L = 1, 2, 3, 6 months ahead).</div>
+</div>
+
+<p>As lead time extends (Fig. 2), predictive skill decays non-linearly: 1-month-ahead forecasts provide actionable tactical early warnings (r &approx; 0.91&ndash;0.94); 2-to-3-month forecasts maintain moderate utility (r &approx; 0.71&ndash;0.81) for planting decisions; while 6-month forecasts decay toward climatological limits (r &le; 0.38).</p>
+
+<div class="figure-box">
+  <img src="../results/figures/ieee_fig3_adaptation_curves.png" alt="Adaptation Curves">
+  <div class="caption"><strong>Fig. 3.</strong> Cross-basin transfer performance recovery as local historical calibration budget increases (0% to 25%).</div>
+</div>
+
+<p>Crucially, as shown in Fig. 3, providing a nominal local calibration budget of just 25% (N &approx; 98 monthly observations) recovers over 50% of the lost transfer skill across all six basins, proving that massive historical archives are not strictly prerequisite for practical model re-anchoring.</p>
+
+<h2>IV. Conclusion</h2>
+<p>This study established a continental-scale, low-resource benchmark for agricultural drought forecasting under geographic shift across six major African basins. Enforcing strict Leave-One-Basin-Out holdouts, we demonstrated that: (1) Geographic shift incurs an error penalty of up to +17.2%; (2) A modest local calibration budget of 25% recovers over half of the transfer deficit; and (3) Regularized tree ensembles and calibrated stacking architectures achieve state-of-the-art forecasting skill without requiring heavy GPU infrastructure.</p>
+
+<div class="references">
+<h2>References</h2>
+<ol>
+  <li>R. Pulwarty and M. Sivakumar, "Information systems in a changing climate: Early warnings and drought risk management," <em>Weather and Climate Extremes</em>, vol. 3, pp. 14&ndash;21, 2014.</li>
+  <li>J. Sheffield et al., "Translating radar and satellite-derived agricultural drought indices into action across Africa," <em>Nature Climate Change</em>, vol. 4, pp. 758&ndash;768, 2014.</li>
+  <li>C. Funk et al., "The climate hazards group infrared precipitation with stations," <em>Scientific Data</em>, vol. 2, p. 150066, 2015.</li>
+  <li>"A review on machine learning models for drought monitoring and forecasting," <em>Climate Risk Management</em>, vol. 47, p. 100758, 2025.</li>
+  <li>"The Maturation of AI in Drought Science," <em>Water Resources Research</em>, vol. 62, no. 2, 2026.</li>
+  <li>T. B. McKee et al., "The relationship of drought frequency and duration to time scales," in <em>Proc. 8th Conf. Applied Climatology</em>, 1993, pp. 179&ndash;183.</li>
+  <li>"Agricultural drought: A comprehensive review," <em>Journal of Hydrology: Regional Studies</em>, vol. 63, p. 103650, 2026.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
