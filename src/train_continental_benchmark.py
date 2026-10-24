@@ -40,7 +40,7 @@ FEATURE_COLS = [
     "spi3_current", "spei3_current"
 ]
 
-def load_continental_data(filepath="data/processed/continental_drought_master.csv"):
+def load_continental_data(filepath="data/processed/real_drought_master.csv"):
     rows = []
     with open(filepath, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -79,10 +79,10 @@ def get_model_instances():
         "GradientBoosting": GradientBoostingRegressor(n_estimators=60, max_depth=4, learning_rate=0.08, random_state=42)
     }
 
-def run_continental_experiments(output_csv="results/comprehensive_ieee_benchmark.csv", seed=42):
+def run_continental_experiments(data_path="data/processed/real_drought_master.csv", output_csv="results/comprehensive_ieee_benchmark.csv", seed=42):
     os.makedirs(os.path.dirname(output_csv), exist_ok=True)
     rng = random.Random(seed)
-    dataset = load_continental_data()
+    dataset = load_continental_data(data_path)
     basins = sorted(list(set(r["basin_id"] for r in dataset)))
     leads = [1, 2, 3, 6]
     

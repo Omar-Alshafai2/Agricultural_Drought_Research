@@ -41,7 +41,7 @@ def compute_permutation_importance(model, X, y, base_mae, n_repeats=5, seed=42):
     return importances
 
 def run_advanced_verification(
-    data_path="data/processed/continental_drought_master.csv",
+    data_path="data/processed/real_drought_master.csv",
     feat_out="results/feature_importance.csv",
     stats_out="results/statistical_significance.csv",
     spei_out="results/spei_vs_spi_comparison.csv"
