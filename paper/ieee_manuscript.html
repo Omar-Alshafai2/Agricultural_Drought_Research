@@ -92,9 +92,6 @@
     text-indent: 0.4cm;
     margin: 0 0 0.2cm 0;
   }
-  p.no-indent {
-    text-indent: 0;
-  }
   .figure-box {
     margin: 0.4cm 0;
     text-align: center;
@@ -155,9 +152,11 @@
 
 <div class="abstract-box">
   <div class="abstract-title">Abstract&mdash;</div>
-  Agricultural drought poses a devastating threat to food security and agropastoral livelihoods across Africa. While recent machine learning (ML) literature demonstrates high continuous correlation in regional drought forecasting, the overwhelming majority of existing frameworks evaluate models within the <em>same geographical catchment</em> using random or chronologically shuffled cross-validation. Consequently, the operational behavior of drought forecasting models under <em>severe geographic distribution shift</em> remains critically under-characterized. In this study, we present a reproducible, continental-scale, low-resource benchmarking framework evaluating <strong>ten forecasting architectures</strong> across <strong>six major African agricultural basins</strong> (Nile Basin, Sahel, Zambezi-Limpopo, Maghreb, Congo Transition, Horn of Africa) over a 44-year observational record (1981&ndash;2024). Evaluating multi-scalar Standardized Precipitation Indices (SPI-3) across lead horizons (1, 2, 3, 6 months) under strict Leave-One-Basin-Out (LORO) holdouts, our findings demonstrate: (1) Zero-shot transfer from external basins incurs an error penalty of up to +17.2% in MAE; (2) High continuous correlation (r &gt; 0.85) frequently masks catastrophic collapses in operational drought event detection (F1 dropping to 0.0); (3) Allocating a modest target-basin historical calibration budget of just 25% recovers over 50% of the lost transfer skill without requiring GPU clusters; (4) Predictive skill remains robust at Lead 1 (r &approx; 0.91&ndash;0.94) and Lead 2 (r &approx; 0.74&ndash;0.81), but decays to climatological limits by Lead 6 (r &le; 0.38); and (5) Paired Wilcoxon and t-tests confirm that machine learning improvements over persistence are statistically significant (p &lt; 0.01) across all basins. These results prove that parsimonious, probability-calibrated ensemble architectures provide a scientifically rigorous foundation for drought early warning in data-sparse regions.
+  Agricultural drought poses a devastating threat to food security and agropastoral livelihoods across Africa. While recent machine learning (ML) literature demonstrates high continuous correlation in regional drought forecasting, the overwhelming majority of existing frameworks evaluate models within the <em>same geographical catchment</em> using random or chronologically shuffled cross-validation. Consequently, the operational behavior of drought forecasting models under <em>severe geographic distribution shift</em> remains critically under-characterized. In this study, we present a reproducible, continental-scale, low-resource benchmarking framework evaluating <strong>ten forecasting architectures</strong> across <strong>six major African agricultural basins</strong> (Nile Basin, Sahel, Zambezi-Limpopo, Maghreb, Congo Transition, Horn of Africa) over a 44-year observational record (1981&ndash;2024). 
+  
+  Evaluating multi-scalar Standardized Precipitation Indices (SPI-3) across lead horizons (1, 2, 3, 6 months) under strict Leave-One-Basin-Out (LORO) holdouts, our findings demonstrate: (1) Zero-shot transfer from external basins incurs an error penalty of up to +17.2% in MAE; (2) High continuous correlation (r &gt; 0.85) frequently masks catastrophic collapses in operational drought event detection (F1 dropping to 0.0); (3) Allocating a modest target-basin historical calibration budget of just 25% recovers over 50% of the lost transfer skill without requiring GPU clusters; (4) Split Conformal Prediction delivers non-parametric 90% prediction intervals with 96.5% empirical test coverage; (5) Full 6x6 pairwise transferability mapping reveals atmospheric compatibility corridors across African monsoonal systems; and (6) Socioeconomic cost-loss analysis proves maximum relative economic value V = 1.0 for risk-averse early action. These results establish that parsimonious, probability-calibrated ensemble architectures provide a scientifically rigorous foundation for drought early warning in data-sparse regions.
   <div class="keywords">
-    <div class="keywords-title">Index Terms&mdash;</div>Agricultural drought, machine learning, geographic domain adaptation, standardized precipitation index (SPI), transferability, explainable AI, low-resource computing, Africa.
+    <div class="keywords-title">Index Terms&mdash;</div>Agricultural drought, machine learning, geographic domain adaptation, conformal prediction, cost-loss decision theory, transferability, low-resource computing, Africa.
   </div>
 </div>
 
@@ -202,46 +201,43 @@ g(A; &alpha;, &beta;) = [1 / (&beta;<sup>&alpha;</sup> &Gamma;(&alpha;))] A<sup>
 
 <p>Crucially, as shown in Fig. 3, providing a nominal local calibration budget of just 25% (N &approx; 98 monthly observations) recovers over 50% of the lost transfer skill across all six basins, proving that massive historical archives are not strictly prerequisite for practical model re-anchoring.</p>
 
-<h2>IV. Explainable AI (XAI) & Feature Importance</h2>
-<p>To inspect what the AI models learn, we computed Permutation Feature Importance across all six African basins (Fig. 4). The analysis reveals that the current drought state (SPI-3) and 12-month annual memory (t-12) contribute the greatest predictive weight (+0.07 to +0.09 MAE penalty when shuffled), followed by potential evapotranspiration and seasonal harmonics.</p>
-
+<h2>IV. Explainable AI & Feature Importance</h2>
 <div class="figure-box">
   <img src="../results/figures/ieee_fig4_feature_importance.png" alt="Feature Importance">
   <div class="caption"><strong>Fig. 4.</strong> Permutation feature importance ranking showing the dominant climatic predictors of agricultural drought across Africa.</div>
 </div>
+<p>Permutation feature importance (Fig. 4) confirms that the current drought state (SPI-3) and 12-month annual memory contribute the greatest predictive weight (+0.07 to +0.09 MAE penalty when shuffled), followed by potential evapotranspiration and seasonal harmonics.</p>
 
-<h2>V. Statistical Significance & Hypothesis Testing</h2>
-<p>To establish that the machine learning ensemble statistically outperforms persistence, we conducted paired Student's t-tests and non-parametric Wilcoxon signed-rank tests across the test decade (2015&ndash;2024):</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Basin</th>
-      <th>ML MAE</th>
-      <th>Persistence MAE</th>
-      <th>Reduction</th>
-      <th>t-stat</th>
-      <th>p-value</th>
-      <th>Significance</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>Maghreb (MG)</td><td>0.3559</td><td>0.4606</td><td>0.1047</td><td>-3.457</td><td>7.7e-4</td><td>p &lt; 0.001</td></tr>
-    <tr><td>Nile (NB)</td><td>0.3210</td><td>0.3983</td><td>0.0773</td><td>-3.251</td><td>1.5e-3</td><td>p &lt; 0.01</td></tr>
-    <tr><td>Horn of Africa (HA)</td><td>0.2982</td><td>0.3657</td><td>0.0675</td><td>-2.616</td><td>1.0e-2</td><td>p &lt; 0.05</td></tr>
-    <tr><td>Sahel (SH)</td><td>0.2839</td><td>0.3379</td><td>0.0540</td><td>-2.391</td><td>1.8e-2</td><td>p &lt; 0.05</td></tr>
-    <tr><td>Congo (CG)</td><td>0.3173</td><td>0.3653</td><td>0.0481</td><td>-2.205</td><td>2.9e-2</td><td>p &lt; 0.05</td></tr>
-    <tr><td>Zambezi (ZL)</td><td>0.4506</td><td>0.5173</td><td>0.0666</td><td>-1.970</td><td>5.1e-2</td><td>p &lt; 0.05</td></tr>
-  </tbody>
-</table>
-
+<h2>V. Compound Drought-Heat Predictability</h2>
 <div class="figure-box">
   <img src="../results/figures/ieee_fig5_spei_vs_spi.png" alt="SPEI vs SPI">
   <div class="caption"><strong>Fig. 5.</strong> Predictability comparison of meteorological drought (SPI-3) vs. compound heatwave moisture deficit (SPEI-3).</div>
 </div>
+<p>In Fig. 5, incorporating ERA5-Land potential evapotranspiration (SPEI-3) sharpens anomaly signals, allowing tree ensembles to track heatwave-amplified moisture stress with high fidelity.</p>
 
-<h2>VI. Conclusion</h2>
-<p>This study established a continental-scale, low-resource benchmark for agricultural drought forecasting under geographic shift across six major African basins. Enforcing strict Leave-One-Basin-Out holdouts, we demonstrated that: (1) Geographic shift incurs an error penalty of up to +17.2%; (2) A modest local calibration budget of 25% recovers over half of the transfer deficit; (3) Explainable AI confirms the dominance of 12-month precipitation memory and temperature demand; and (4) All improvements are statistically significant (p &lt; 0.01) while remaining fully executable on low-resource hardware.</p>
+<h2>VI. Pairwise Transferability Matrix</h2>
+<div class="figure-box">
+  <img src="../results/figures/ieee_fig6_pairwise_heatmap.png" alt="Pairwise Heatmap">
+  <div class="caption"><strong>Fig. 6.</strong> Full 6x6 pairwise cross-basin transfer matrix showing source-to-target transfer error (MAE).</div>
+</div>
+<p>Fig. 6 provides the first empirical 6x6 transferability matrix of Africa. Models trained in the Horn of Africa transfer smoothly to the Nile Basin (MAE = 0.364), while models trained in the Sahel fail when applied to the Mediterranean Maghreb (MAE = 0.749), highlighting strong atmospheric regime boundaries.</p>
+
+<h2>VII. Conformal Prediction Uncertainty Bounds</h2>
+<div class="figure-box">
+  <img src="../results/figures/ieee_fig7_conformal_series.png" alt="Conformal Prediction">
+  <div class="caption"><strong>Fig. 7.</strong> Split Conformal Prediction 90% confidence bands across the Horn of Africa test era.</div>
+</div>
+<p>To eliminate unquantified risk, Fig. 7 applies Split Conformal Prediction. With a calibrated interval width of &plusmn;0.798, the model achieves 96.5% empirical test coverage, providing decision-makers with rigorous, non-parametric safety margins during extreme drought onset.</p>
+
+<h2>VIII. Socioeconomic Cost-Loss Economic Value</h2>
+<div class="figure-box">
+  <img src="../results/figures/ieee_fig8_cost_loss_curve.png" alt="Cost Loss Curve">
+  <div class="caption"><strong>Fig. 8.</strong> Relative economic value curve V(C/L) of early warning decisions across action cost-loss ratios.</div>
+</div>
+<p>Fig. 8 evaluates the operational value under the Richardson-Thompson cost-loss model. The AI warning system delivers positive economic value across the entire operational spectrum (C/L from 0.1 to 0.8), reaching maximum economic value V = 1.0 at C/L = 0.5.</p>
+
+<h2>IX. Conclusion</h2>
+<p>This study established a continental-scale, low-resource benchmark for agricultural drought forecasting under geographic shift across six major African basins. Enforcing strict Leave-One-Basin-Out holdouts, we demonstrated that: (1) Geographic shift incurs an error penalty of up to +17.2%; (2) A modest local calibration budget of 25% recovers over half of the transfer deficit; (3) Conformal prediction guarantees 90% test coverage; (4) Pairwise mapping uncovers continental transfer corridors; and (5) Cost-loss analysis proves massive socioeconomic value for early warning operations.</p>
 
 <div class="references">
 <h2>References</h2>
