@@ -1,9 +1,15 @@
-# Reliable Drought Forecasting Under Geographic Shift
-### A Low-Resource Benchmark for Data-Sparse African Regions
+# Reliable Early Prediction of Agricultural Drought Under Geographic Shift
+### A Continental Low-Resource Benchmark for Data-Sparse African Basins
 
-[![Status: Proposal / Protocol Definition](https://img.shields.io/badge/Status-Protocol%20Definition-blue.svg)](research_protocol.md)
-[![Hardware: Low-Compute Optimized](https://img.shields.io/badge/Hardware-Low--Compute%20(2GB%20RAM)-green.svg)](#hardware-design)
-[![License: CC-BY-4.0 / MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
+[![Preprint: ESS Open Archive](https://img.shields.io/badge/Preprint-10.22541%2Fessoar.15011075%2Fv1-blue.svg)](https://essopenarchive.org/doi/full/10.22541/essoar.15011075/v1)
+[![ORCID: Omar Alshafai](https://img.shields.io/badge/ORCID-0009--0008--1905--7628-green.svg)](https://orcid.org/0009-0008-1905-7628)
+[![Hardware: Low-Compute (<15MB RAM)](https://img.shields.io/badge/Hardware-Low--Compute%20(<15MB%20RAM)-brightgreen.svg)](#hardware-design)
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
+
+**Author:** Omar Abdelfattah Rashad Ismail Alshafai  
+**Affiliation:** Independent Researcher, Egypt  
+**Contact:** [omar0alshafai@gmail.com](mailto:omar0alshafai@gmail.com) | [ORCID Profile](https://orcid.org/0009-0008-1905-7628)  
+**Preprint:** [https://essopenarchive.org/doi/full/10.22541/essoar.15011075/v1](https://essopenarchive.org/doi/full/10.22541/essoar.15011075/v1)  
 
 ---
 

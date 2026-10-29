@@ -1,6 +1,6 @@
 # Reliable Early Prediction of Agricultural Drought Under Geographic Shift: A Continental Low-Resource Benchmark for Data-Sparse African Basins
 
-**Authors**: Omar et al.  
+**Authors**: Omar Abdelfattah Rashad Ismail Alshafai (Independent Researcher, Egypt; Email: omar0alshafai@gmail.com; ORCID: [0009-0008-1905-7628](https://orcid.org/0009-0008-1905-7628))  
 **Target Venue**: IEEE Transactions on Geoscience and Remote Sensing (TGRS) / IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)  
 **Format**: IEEE Standard Double-Column Style Specification  
 **Status**: Submission Ready Manuscript Draft  
