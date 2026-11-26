@@ -1,83 +1,26 @@
-# Systematic Literature Review & Comparative Matrix
+# Literature Review and Theoretical Foundations
 
-**Project**: *Reliable Drought Forecasting Under Geographic Shift*  
-**Phase**: Phase 1 Deliverable — Evidence Synthesis & Gap Verification  
-**Last Updated**: October 2026
+## 1. Agricultural Drought Monitoring Indices and Physical Context
 
----
+Timely drought early warning systems reduce humanitarian emergency response costs and protect rainfed livelihoods across Africa (Pulwarty & Sivakumar, 2014; Sheffield et al., 2014; Funk et al., 2015). Because gauge networks across rural Africa remain fragmented and sparse (WMO *State of the Climate in Africa 2023*, WMO-No. 1360, 2024), satellite and atmospheric reanalysis archives such as Copernicus ECMWF ERA5 (Hersbach et al., 2020)—accessible openly via Open-Meteo (Zippenfenig, 2023)—enable consistent multi-decadal drought benchmarking.
 
-## 1. Executive Summary & Purpose
-
-Recent literature reviews confirm that while machine learning algorithms have achieved high statistical accuracy in drought prediction, the field faces three persistent methodological vulnerabilities:
-1. **Paucity of True Cross-Regional Validation**: Models are overwhelmingly evaluated on held-out time slices within the *same* geographic catchment or pixel grid, obscuring severe performance decay under spatial distribution shift.
-2. **Under-Representation of Data-Sparse African Agro-Ecosystems**: Despite bearing disproportionate climate risk, sub-Saharan Africa remains critically under-benchmarked compared to North America, East Asia, and Europe.
-3. **The "Accuracy vs. Operational Reliability" Gap**: Standard papers report $R^2$ or RMSE, rarely evaluating event-detection false alarm rates, thresholded Critical Success Index (CSI), or probability calibration (e.g., Brier score, ECE).
-
-This document reviews the state-of-the-art, synthesizes four major 2025–2026 review papers, and maintains a structured comparative matrix of primary transfer studies.
+Standardized multi-scalar drought indicators translate raw precipitation anomalies into comparable probabilities:
+- **Standardized Precipitation Index (SPI-3):** Introduced by McKee et al. (1993) and standardized operationally in the WMO *SPI User Guide* (Svoboda, Hayes, & Wood, WMO-No. 1090, 2012), SPI-3 fits two-parameter Gamma distributions via Thom's (1958) maximum likelihood approximation and maps cumulative probabilities to standard normal deviates (Abramowitz & Stegun, 1964). Following the US/WMO Drought Monitor convention (Svoboda et al., 2002), $\text{SPI-3} \le -1.0$ defines moderate-or-worse drought onset.
+- **Evaporative Demand & SMDA-3:** Vicente-Serrano et al. (2010) incorporated temperature-driven potential evapotranspiration into the 3-parameter log-logistic SPEI. In our minimal-data benchmark, we retain strict Gamma SPI-3 as the primary forecasting target while computing a standardized atmospheric moisture deficit anomaly ($\text{SMDA-3}$, coded as `spei3_current`) using a simplified temperature-scaled PET surrogate normalized via calendar-month Gaussian $z$-scores relative to 1981–2010.
 
 ---
 
-## 2. Synthesis of Foundational Survey Papers (2025–2026)
+## 2. Machine Learning Drought Forecasting & Three Operational Gaps
 
-### Paper 1: Climate Risk Management (2025)
-- **Citation**: *A review on machine learning models for drought monitoring and forecasting*, CRM, Vol. 47, 100758. DOI: [10.1016/j.crm.2025.100758](https://doi.org/10.1016/j.crm.2025.100758)
-- **Key Takeaways**:
-  - Reviews classical ML (RF, SVR, ANN) and hybrid pipelines for meteorological (SPI/SPEI) and agricultural (VCI/VHI) drought.
-  - Highlights that lead-time performance decays rapidly beyond 1–2 months across all model architectures.
-  - **Identified Gap**: Transferability across disparate climatic zones is explicitly identified as an unsolved bottleneck, with models showing catastrophic degradation when applied outside their training boundaries.
+Recent comprehensive reviews confirm rapid growth in statistical and deep learning drought models (Ahmed Osman et al., *Climate Risk Management*, 2025; Ascenso et al., *Water Resources Research*, 2026; Guria et al., *Journal of Hydrology: Regional Studies*, 2026; de Oliveira Luz et al., *Applied Soft Computing*, 2026). Yet three operational bottlenecks persist:
 
-### Paper 2: Water Resources Research (2026)
-- **Citation**: *The Maturation of AI in Drought Science: A Review of Trends, Pitfalls, and Priorities*, WRR, Vol. 62(2). DOI: [10.1029/2025WR041828](https://doi.org/10.1029/2025WR041828)
-- **Key Takeaways**:
-  - Analyzes reproducibility and benchmark integrity in AI drought research.
-  - Highlights widespread geographic publication bias: $>70\%$ of studies focus on well-instrumented basins (US, China, Western Europe).
-  - **Identified Pitfalls**: Widespread spatial data leakage (random pixel splitting instead of contiguous spatial block holdout) and neglect of probability calibration.
-
-### Paper 3: Journal of Hydrology: Regional Studies (2026)
-- **Citation**: *Agricultural drought: A comprehensive review of research trends, monitoring indices, modeling frameworks, knowledge gaps, and future pathways*, J. Hydrol. Reg. Stud., Vol. 63, 103650. DOI: [10.1016/j.ejrh.2026.103650](https://doi.org/10.1016/j.ejrh.2026.103650)
-- **Key Takeaways**:
-  - Compares remote-sensing indices (NDVI, NDRE, SMAP soil moisture) and atmospheric indices (SPI, SPEI).
-  - Emphasizes the need for region-specific calibration protocols that can adapt with minimal local observational history.
-
-### Paper 4: Applied Soft Computing (2026)
-- **Citation**: *Deep learning approaches for drought forecasting, monitoring and impact assessment: A comprehensive systematic review*, Appl. Soft Comput., Vol. 171, 115196. DOI: [10.1016/j.asoc.2026.115196](https://doi.org/10.1016/j.asoc.2026.115196)
-- **Key Takeaways**:
-  - Surveys complex deep architectures (ConvLSTM, Transformer, Spatiotemporal GNNs).
-  - Shows that despite massive compute requirements and parameter counts, deep models frequently do not statistically outperform well-regularized tree-based models (LightGBM, Random Forest) on monthly tabular climate indices.
-  - Reinforces our methodological choice: complex deep learning is unnecessary and resource-prohibitive for low-resource benchmark evaluation.
+1. **Geographic Distribution Shift:** Transfer learning surveys (Pan & Yang, 2010) and hydrological ungauged-basin syntheses (Blöschl et al., 2013) warn that models trained on well-observed hydroclimates degrade sharply under synoptic regime shifts—such as transferring between Mediterranean winter rainfall (Maghreb), ENSO-teleconnected southern maize belts (Zambezi; Reason et al., 2000), bimodal East African rains (Horn of Africa; Rowell et al., 2015), West African monsoons (Sahel), and humid equatorial rainforests (Congo).
+2. **Continuous Regression Error vs. Thresholded Decision Reliability:** Regression learners shrink noisy forecasts toward conditional means, hurting tail event recall while yielding miscalibrated probabilities unless recalibrated (Platt, 1999; Guo et al., 2017).
+3. **Compute Equity:** GPU-intensive deep sequence models carry high computational and energy footprints (Strubell et al., 2019), whereas regularized linear models and depth-bounded tree ensembles (Breiman, 2001; Pedregosa et al., 2011) execute reproducibly under `<350 MB` RAM on standard national-agency CPUs.
 
 ---
 
-## 3. Primary Studies Comparison Matrix
+## 3. Uncertainty Quantification & Economic Decision Value
 
-| Study & Year | Target Index | Data Sources | Lead Time | Model Family | Spatial Holdout Tested? | Probability Calibration? | Code / Data Public? | Key Difference from Our Study |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Typical Literature Standard** | SPI-1 / SPI-3 / SPEI | In-situ / Local ERA5 | 1–3 mo | RF, SVM, LSTM | **No** (random temporal/pixel split) | **No** (MAE / $R^2$ only) | Rarely ($<15\%$) | We enforce strict zero-shot / few-shot cross-regional validation. |
-| **Regional Study A (East Africa)** | VCI / SPI | MODIS + CHIRPS | 1 mo | Random Forest, XGBoost | **No** (trained and tested inside EA) | **No** | No | Lacks cross-climatic generalization test to other African zones. |
-| **Hydrological Transfer Study B** | Streamflow / Runoff | Global Gridded Hydrology | Continuous | LSTM Transfer Learning | **Yes** (unseen catchments) | **No** | Partially | Targets hydrological runoff with heavy DL; not an agricultural drought index under low-compute budgets. |
-| **Our Benchmark** | **SPI-3 (WMO standardized)** | **CHIRPS (1981–2024)** | **1–3 mo** | **Climatology, Persistence, Ridge, Small RF/GBDT** | **Yes (Leave-One-Region-Out across 4 African zones)** | **Yes (Brier score, ECE, reliability diagrams)** | **100% Fully Open & Reproducible** | First low-resource, few-shot calibrated drought benchmark under geographic shift in Africa. |
-
----
-
-## 4. The Justified Research Gap
-
-```mermaid
-quadrantChart
-    title Landscape of Drought Machine Learning Research
-    x-axis Low Hardware Requirement --> High Compute / GPU Clusters
-    y-axis In-Region / Random Split --> Rigorous Geographic Transfer
-    quadrant-1 Computationally Expensive Transfer Models
-    quadrant-2 Low-Resource Cross-Regional Benchmark (Our Work)
-    quadrant-3 Standard Tabular In-Region Studies (Crowded)
-    quadrant-4 Deep Learning In-Region Studies (Crowded)
-    "Standard RF/SVR Studies": [0.25, 0.25]
-    "Complex LSTM/Transformer Papers": [0.85, 0.35]
-    "Hydrological Foundation Models": [0.90, 0.85]
-    "Our Proposed Benchmark": [0.20, 0.85]
-```
-
-### The Explicit Gap
-No published open benchmark currently quantifies:
-1. The exact mathematical performance cliff when tabular, low-compute drought models cross African agro-climatic boundaries;
-2. The empirical marginal return of small target calibration budgets ($B_{\text{local}} \in \{5\%, 10\%, 25\%\}$);
-3. The impact of geographic shift on early-warning probability calibration (avoiding hazardous uncalibrated false alarms in food security operations).
+- **Empirical Conformal Prediction:** Split Conformal Prediction (Angelopoulos & Bates, 2023) provides finite-sample distribution-free coverage guarantees under exchangeability. Under climate non-stationarity between 1982–2014 calibration and 2015–2024 evaluation, empirical coverage ($93.0\%$ at nominal $90\%$ target on Horn of Africa) serves as practical empirical validation rather than an unconditional forward guarantee.
+- **Richardson–Thompson Cost-Loss Framework:** Originating with Thompson (1952) and formalized for ensemble forecast systems by Richardson (2000), relative economic value $V$ proves that calibrated probabilities ($\hat{p}_t \ge C/L$) outperform climatology primarily when probabilities are statistically well calibrated near the event base rate ($s = 0.1404$ in Horn of Africa, peaking at $V = +0.5257$), whereas uncalibrated sigmoid scores incur negative value ($V = -0.1094$ at $C/L = 0.20$).

@@ -2,258 +2,140 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Reliable Early Prediction of Agricultural Drought Under Geographic Shift</title>
+<title>Reliable Seasonal Prediction of Agricultural Drought Precursors Under Geographic Shift: A Multi-Location Benchmark Across Six African Basins</title>
 <style>
-  @page {
-    size: A4;
-    margin: 1.5cm;
-  }
-  body {
-    font-family: "Times New Roman", Times, serif;
-    font-size: 10pt;
-    line-height: 1.25;
-    color: #111;
-    background: #fdfdfd;
-    margin: 0;
-    padding: 2cm;
-  }
-  .paper-container {
-    max-width: 21cm;
-    margin: 0 auto;
-    background: white;
-    padding: 2cm;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  }
-  h1.title {
-    text-align: center;
-    font-size: 18pt;
-    font-weight: bold;
-    margin-bottom: 0.5cm;
-    line-height: 1.2;
-  }
-  .authors {
-    text-align: center;
-    font-size: 11pt;
-    margin-bottom: 0.3cm;
-  }
-  .venue {
-    text-align: center;
-    font-size: 9pt;
-    font-style: italic;
-    color: #444;
-    margin-bottom: 0.8cm;
-  }
-  .abstract-box {
-    margin: 0 auto 0.8cm auto;
-    font-size: 9pt;
-    text-align: justify;
-    line-height: 1.3;
-    padding: 0 1cm;
-  }
-  .abstract-title {
-    font-weight: bold;
-    font-style: italic;
-    display: inline;
-  }
-  .keywords {
-    margin-top: 0.3cm;
-    font-size: 9pt;
-  }
-  .keywords-title {
-    font-weight: bold;
-    font-style: italic;
-    display: inline;
-  }
-  .columns {
-    column-count: 2;
-    column-gap: 0.8cm;
-    text-align: justify;
-  }
-  h2 {
-    font-size: 10pt;
-    font-weight: bold;
-    text-transform: uppercase;
-    text-align: center;
-    margin-top: 0.5cm;
-    margin-bottom: 0.3cm;
-    border-bottom: 0.5px solid #000;
-    padding-bottom: 1px;
-    break-after: avoid;
-  }
-  h3 {
-    font-size: 9.5pt;
-    font-style: italic;
-    font-weight: bold;
-    margin-top: 0.3cm;
-    margin-bottom: 0.2cm;
-    break-after: avoid;
-  }
-  p {
-    text-indent: 0.4cm;
-    margin: 0 0 0.2cm 0;
-  }
-  .figure-box {
-    margin: 0.4cm 0;
-    text-align: center;
-    break-inside: avoid;
-  }
-  .figure-box img {
-    max-width: 100%;
-    height: auto;
-    border: 1px solid #ddd;
-  }
-  .caption {
-    font-size: 8pt;
-    margin-top: 0.15cm;
-    text-align: justify;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 7.5pt;
-    margin: 0.3cm 0;
-    break-inside: avoid;
-  }
-  th, td {
-    border-top: 0.5px solid #000;
-    border-bottom: 0.5px solid #000;
-    padding: 3px 2px;
-    text-align: center;
-  }
-  th {
-    font-weight: bold;
-  }
-  .equation {
-    text-align: center;
-    font-style: italic;
-    margin: 0.3cm 0;
-  }
-  .references {
-    font-size: 8pt;
-    line-height: 1.2;
-  }
-  .references ol {
-    padding-left: 0.5cm;
-    margin: 0;
-  }
-  .references li {
-    margin-bottom: 0.15cm;
-  }
+  body { font-family: "Times New Roman", Times, serif; max-width: 960px; margin: 28px auto; padding: 0 22px; line-height: 1.5; color: #1a1a1a; }
+  h1 { text-align: center; font-size: 22px; color: #003366; margin-bottom: 6px; }
+  .meta { text-align: center; font-size: 13px; color: #444; margin-bottom: 18px; }
+  h2 { font-size: 16px; color: #003366; border-bottom: 1.5px solid #003366; padding-bottom: 3px; margin-top: 24px; }
+  h3 { font-size: 14px; color: #1b4f72; margin-top: 16px; }
+  .abstract { background: #f4f7fa; border-left: 4px solid #003366; padding: 12px 16px; font-size: 13.5px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 12.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: center; }
+  th { background: #003366; color: #fff; }
+  tr:nth-child(even) { background: #f8fafc; }
+  td.left, th.left { text-align: left; }
+  figure { margin: 16px auto; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #d1d5db; }
+  figcaption { font-size: 12px; color: #444; font-style: italic; margin-top: 4px; }
+  code { background: #f1f5f9; padding: 1px 4px; font-size: 12px; }
+  .note { font-size: 12px; color: #334155; font-style: italic; }
+  ol.refs li { font-size: 12px; margin-bottom: 5px; }
 </style>
 </head>
 <body>
 
-<div class="paper-container">
-
-<h1 class="title">Reliable Early Prediction of Agricultural Drought Under Geographic Shift: A Continental Low-Resource Benchmark for Data-Sparse African Basins</h1>
-
-<div class="authors">Omar et al.</div>
-<div class="venue">Target: IEEE Transactions on Geoscience and Remote Sensing / IEEE JSTARS (October 2026)</div>
-
-<div class="abstract-box">
-  <div class="abstract-title">Abstract&mdash;</div>
-  Agricultural drought poses a devastating threat to food security and agropastoral livelihoods across Africa. While recent machine learning (ML) literature demonstrates high continuous correlation in regional drought forecasting, the overwhelming majority of existing frameworks evaluate models within the <em>same geographical catchment</em> using random or chronologically shuffled cross-validation. Consequently, the operational behavior of drought forecasting models under <em>severe geographic distribution shift</em> remains critically under-characterized. In this study, we present a reproducible, continental-scale, low-resource benchmarking framework evaluating <strong>ten forecasting architectures</strong> across <strong>six major African agricultural basins</strong> (Nile Basin, Sahel, Zambezi-Limpopo, Maghreb, Congo Transition, Horn of Africa) over a 44-year observational record (1981&ndash;2024). 
-  
-  Evaluating multi-scalar Standardized Precipitation Indices (SPI-3) across lead horizons (1, 2, 3, 6 months) under strict Leave-One-Basin-Out (LORO) holdouts, our findings demonstrate: (1) Zero-shot transfer from external basins incurs an error penalty of up to +17.2% in MAE; (2) High continuous correlation (r &gt; 0.85) frequently masks catastrophic collapses in operational drought event detection (F1 dropping to 0.0); (3) Allocating a modest target-basin historical calibration budget of just 25% recovers over 50% of the lost transfer skill without requiring GPU clusters; (4) Split Conformal Prediction delivers non-parametric 90% prediction intervals with 96.5% empirical test coverage; (5) Full 6x6 pairwise transferability mapping reveals atmospheric compatibility corridors across African monsoonal systems; and (6) Socioeconomic cost-loss analysis proves maximum relative economic value V = 1.0 for risk-averse early action. These results establish that parsimonious, probability-calibrated ensemble architectures provide a scientifically rigorous foundation for drought early warning in data-sparse regions.
-  <div class="keywords">
-    <div class="keywords-title">Index Terms&mdash;</div>Agricultural drought, machine learning, geographic domain adaptation, conformal prediction, cost-loss decision theory, transferability, low-resource computing, Africa.
-  </div>
+<h1>Reliable Seasonal Prediction of Agricultural Drought Precursors Under Geographic Shift:<br>A Multi-Location Benchmark Across Six African Basins</h1>
+<div class="meta">
+  <strong>Omar Abdelfattah Rashad Ismail Alshafai</strong> &mdash; Independent Researcher, Cairo, Egypt<br>
+  E-mail: omar0alshafai@gmail.com | ORCID: 0009-0008-1905-7628 | Preprint (v1): DOI <code>10.22541/essoar.15011075/v1</code><br>
+  Target Journal: <em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)</em>
 </div>
 
-<div class="columns">
-
-<h2>I. Introduction</h2>
-<p>Agricultural drought is among the most economically disruptive natural hazards, inflicting catastrophic crop failures, livestock mortality, and severe humanitarian crises. Across the African continent, where more than 60% of the population directly depends on rainfed subsistence agriculture, timely and reliable early warnings of seasonal moisture deficits are critical for pre-emptive humanitarian intervention, emergency grain reserves, and farmer planting advisories.</p>
-
-<p>In recent years, the rapid maturation of artificial intelligence and satellite Earth Observation (EO) has spurred widespread adoption of machine learning (ML) models for drought monitoring and forecasting. Algorithms ranging from Random Forests and Support Vector Machines to deep Long Short-Term Memory (LSTM) networks have demonstrated impressive statistical correlations when predicting standard meteorological indices such as the Standardized Precipitation Index (SPI) and the Standardized Precipitation-Evapotranspiration Index (SPEI).</p>
-
-<p>However, three severe methodological pitfalls pervade the current literature: (1) The Geographic Evaluation Mirage: Most published studies evaluate predictive skill using standard randomized cross-validation within the same geographical catchment or pixel grid, hiding catastrophic degradation under real geographic domain shift; (2) Neglect of Operational Reliability: Benchmarks optimize exclusively for continuous R&sup2; or RMSE, ignoring false alarm rates and probability calibration; and (3) The Hardware Barrier: Heavy deep learning architectures create insurmountable barriers for national meteorological services across Africa.</p>
-
-<h2>II. Mathematical Formulation</h2>
-<p>The 3-month Standardized Precipitation Index (SPI-3) measures seasonal moisture deficits over a 90-day moving accumulation window: A<sub>b,t</sub> = &sum;<sub>k=0</sub><sup>2</sup> P<sub>b,t-k</sub>. A two-parameter Gamma distribution &Gamma;(&alpha;, &beta;) is fitted to the 1981&ndash;2010 reference climatology independently for each calendar month:</p>
-
-<div class="equation">
-g(A; &alpha;, &beta;) = [1 / (&beta;<sup>&alpha;</sup> &Gamma;(&alpha;))] A<sup>&alpha;&minus;1</sup> e<sup>&minus;A/&beta;</sup>
+<div class="abstract">
+  <strong>Abstract&mdash;</strong>While machine learning (ML) models achieve strong correlation in in-domain drought forecasting, operational behavior under geographic distribution shift across Africa remains under-characterized. We present a strictly leak-free, CPU-reproducible benchmark (&lt;350 MB RAM, &lt;5 min) evaluating <strong>10 forecasting architectures</strong> at <strong>six representative agricultural coordinates</strong> spanning contrasting African hydroclimates (Congo Transition CG, Horn of Africa HA, Maghreb MG, Nile Basin NB, Sahel SH, Zambezi&ndash;Limpopo ZL) over 44 years (1981&ndash;2024) of Copernicus ECMWF ERA5 reanalysis accessed via Open-Meteo. Over the aligned held-out test era (Jan 2015&ndash;Jun 2024, <em>N</em> = 114 months/site): (1) zero-shot Leave-One-Basin-Out (LORO) Ridge transfer degrades Lead-1 MAE by +0.72% to +28.56% in semi-arid/monsoonal sites and +57.75% in Congo; (2) continuous regression shrinks tail predictions under &hat;y &le; &minus;1.0 thresholding (<em>F</em><sub>1</sub> = 0.30&ndash;0.43 vs. persistence 0.44&ndash;0.60 in four dryland sites), whereas Platt calibration lowers ECE to 0.054&ndash;0.113; (3) 25% chronological local calibration (<em>N</em> = 99 pre-2015 months) recovers 48.1% (ZL), 31.0% (MG), 20.9% (HA), and 10.4% (SH) of lost Ridge skill while NB (+0.4%) and CG (&minus;7.4%) resist linear recalibration; (4) under Bartlett autocorrelation adjustment and Bonferroni correction (&alpha;* = 0.00833), Ridge significantly outperforms persistence in MG (<em>p</em><sub>adj</sub> = 0.0016) and SH (<em>p</em><sub>adj</sub> = 0.0063), nominally in NB (<em>p</em><sub>adj</sub> = 0.0235), is non-significant in ZL (0.112) and HA (0.344), while persistence leads in CG (<em>p</em><sub>adj</sub> = 0.0424); (5) Lead-6 correlation decays to <em>r</em> &le; 0.34; and (6) Split Conformal Prediction yields 93.0% empirical coverage (90% nominal) in HA, while out-of-sample Platt probabilities deliver positive economic value over <em>C/L</em> &isin; [0.05, 0.40] (peaking at <em>V</em> = 0.5257 near the 14.0% base rate).
 </div>
 
-<p>Cumulative probability H(A) accounts for zero-precipitation probability q = P(A = 0): H(A) = q + (1 &minus; q) G(A). The cumulative distribution is converted to standard normal quantiles Z ~ N(0, 1) via the Abramowitz and Stegun rational approximation: SPI<sub>b,t</sub> = &Phi;<sup>&minus;1</sup>(H(A<sub>b,t</sub>)).</p>
+<h2>I. Introduction &amp; II. Study Locations and Data Scope</h2>
+<p><strong>Explicit Single-Coordinate Scope Boundary:</strong> All experiments benchmark six representative ERA5 single-coordinate grid cells without multi-pixel basin polygon aggregation: Nile Basin (NB; 12.0&deg;N, 32.5&deg;E), Sahel (SH; 14.5&deg;N, 0.5&deg;E), Zambezi&ndash;Limpopo (ZL; 16.5&deg;S, 28.5&deg;E), Maghreb (MG; 34.0&deg;N, 5.0&deg;W), Congo Transition (CG; 0.5&deg;N, 22.0&deg;E, 140.8 mm/mo mean precipitation), and Horn of Africa (HA; 4.5&deg;N, 42.0&deg;E). Daily ERA5 precipitation and 2-m temperature (1981&ndash;2024; 3,168 monthly rows) were obtained via Open-Meteo (<code>archive-api.open-meteo.com/v1/archive</code>). Monthly PET uses a simplified temperature-scaled Thornthwaite-type surrogate (fixed denominator 15.0) standardized per calendar month.</p>
 
-<h2>III. Experimental Results</h2>
+<h2>III. Mathematical Protocol, Anti-Leakage &amp; IV. Architectures</h2>
+<p>SPI-3 fits two-parameter Gamma distributions via Thom MLE strictly on 1981&ndash;2010 per calendar month; SMDA-3 (<code>spei3_current</code>) computes the calendar-month Gaussian <em>z</em>-score of 3-month <em>P</em> &minus; PET relative to 1981&ndash;2010. All 16 causal predictors in <code>FEATURE_COLS</code> exist at or before forecast origin <em>t</em><sub>0</sub>. Dropping 12 warmup months (1981) and 6 terminal target bounds (Jul&ndash;Dec 2024) yields 510 aligned months/site: 396 train/calibration (1982&ndash;2014) and 114 test (Jan 2015&ndash;Jun 2024). Ten architectures are evaluated deterministically (<code>random_state=42</code>): Climatology, Persistence (AR1), Ridge (&alpha;=10), Lasso (&alpha;=0.01), ElasticNet (&alpha;=0.01, l1=0.5), SVR-RBF (C=1.0), Random Forest, ExtraTrees, Gradient Boosting, and 5-fold chronological OOF Calibrated Stacking.</p>
 
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig1_model_comparison.png" alt="Model Comparison">
-  <div class="caption"><strong>Fig. 1.</strong> Benchmarking ten forecasting architectures across the six African agricultural basins at Lead L = 1 month.</div>
-</div>
+<h2>V. Verified Experimental Results</h2>
+<h3>Table I: In-Basin Lead-1 Performance (Jan 2015&ndash;Jun 2024, <em>N</em> = 114)</h3>
+<table>
+  <tr><th class="left">Target Site</th><th class="left">Best ML (Low MAE)</th><th>Clim MAE</th><th>Pers MAE</th><th>Best ML MAE</th><th><em>r</em></th><th>Prec</th><th>Rec</th><th><em>F</em><sub>1</sub></th><th>Brier</th></tr>
+  <tr><td class="left">Congo Transition (CG)</td><td class="left">Persistence* / Lasso</td><td>2.429</td><td><strong>0.568</strong></td><td>0.662 (Lasso)</td><td>0.801</td><td>0.926</td><td>0.897</td><td>0.911</td><td>0.109</td></tr>
+  <tr><td class="left">Horn of Africa (HA)</td><td class="left">GradientBoosting</td><td>0.879</td><td>0.639</td><td><strong>0.536</strong></td><td>0.758</td><td>0.571</td><td>0.250</td><td>0.348</td><td><strong>0.091</strong></td></tr>
+  <tr><td class="left">Maghreb Zone (MG)</td><td class="left">Stacking Ensemble</td><td>0.860</td><td>0.709</td><td><strong>0.540</strong></td><td>0.732</td><td>0.625</td><td>0.333</td><td>0.435</td><td><strong>0.134</strong></td></tr>
+  <tr><td class="left">Nile Basin (NB)</td><td class="left">ElasticNet</td><td>1.558</td><td>0.940</td><td><strong>0.769</strong></td><td>0.853</td><td>0.959</td><td>0.702</td><td>0.810</td><td><strong>0.122</strong></td></tr>
+  <tr><td class="left">Sahelian Belt (SH)</td><td class="left">Stacking Ensemble</td><td>0.875</td><td>0.684</td><td><strong>0.498</strong></td><td>0.779</td><td>0.750</td><td>0.200</td><td>0.316</td><td><strong>0.076</strong></td></tr>
+  <tr><td class="left">Zambezi&ndash;Limpopo (ZL)</td><td class="left">Random Forest</td><td>0.863</td><td>0.740</td><td><strong>0.602</strong></td><td>0.664</td><td>0.600</td><td>0.200</td><td>0.300</td><td>0.184</td></tr>
+</table>
+<p class="note">*Persistence F<sub>1</sub>: 0.907 (CG), 0.438 (HA), 0.542 (MG), 0.812 (NB), 0.600 (SH), 0.533 (ZL). Prec/Rec/F<sub>1</sub> use hard thresholding &hat;y &le; &minus;1.0; Brier/ECE use Platt-calibrated probabilities.</p>
 
-<p>As illustrated in Fig. 1, machine learning ensembles cut continuous error by 56.4% to 76.8% over historical climatology, achieving Pearson r = 0.91&ndash;0.94 at Lead 1 month. The Stacking Meta-Ensemble and ExtraTrees consistently beat both simple Persistence and Climatology.</p>
+<figure><img src="../results/figures/ieee_fig1_model_comparison.png" alt="Model comparison"><figcaption>Fig. 1. In-basin Lead-1 MAE across six African coordinates.</figcaption></figure>
 
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig2_horizon_decay.png" alt="Horizon Decay">
-  <div class="caption"><strong>Fig. 2.</strong> Temporal skill decay across seasonal lead horizons (L = 1, 2, 3, 6 months ahead).</div>
-</div>
+<h3>Table II &amp; III: Zero-Shot Transfer Degradation &amp; Complete Few-Shot Recovery (Controlled Ridge)</h3>
+<table>
+  <tr><th class="left">Target Site</th><th>In-Basin</th><th>0% ZS (Rel. Inc.)</th><th>5% MAE (Rec)</th><th>10% MAE (Rec)</th><th>25% MAE (Rec)</th></tr>
+  <tr><td class="left">Congo Transition (CG)</td><td>0.7015</td><td>1.1066 (+57.75%)</td><td>1.1177 (&minus;2.7%)</td><td>1.1104 (&minus;0.9%)</td><td>1.1367 (&minus;7.4%)</td></tr>
+  <tr><td class="left">Horn of Africa (HA)</td><td>0.5953</td><td>0.5996 (+0.72%)</td><td>0.5991 (+11.6%)</td><td>0.5985 (+25.6%)</td><td>0.5987 (+20.9%)</td></tr>
+  <tr><td class="left">Maghreb Zone (MG)</td><td>0.5618</td><td>0.6395 (+13.83%)</td><td>0.6331 (+8.2%)</td><td>0.6265 (+16.7%)</td><td>0.6154 (+31.0%)</td></tr>
+  <tr><td class="left">Nile Basin (NB)</td><td>0.7780</td><td>1.0002 (+28.56%)</td><td>0.9993 (+0.4%)</td><td>0.9984 (+0.8%)</td><td>0.9993 (+0.4%)</td></tr>
+  <tr><td class="left">Sahelian Belt (SH)</td><td>0.5297</td><td>0.5634 (+6.36%)</td><td>0.5636 (&minus;0.6%)</td><td>0.5630 (+1.2%)</td><td>0.5599 (+10.4%)</td></tr>
+  <tr><td class="left">Zambezi&ndash;Limpopo (ZL)</td><td>0.6714</td><td>0.7240 (+7.83%)</td><td>0.7210 (+5.7%)</td><td>0.7097 (+27.2%)</td><td>0.6987 (+48.1%)</td></tr>
+</table>
 
-<p>As lead time extends (Fig. 2), predictive skill decays non-linearly: 1-month-ahead forecasts provide actionable tactical early warnings (r &approx; 0.91&ndash;0.94); 2-to-3-month forecasts maintain moderate utility (r &approx; 0.71&ndash;0.81) for planting decisions; while 6-month forecasts decay toward climatological limits (r &le; 0.38).</p>
+<figure><img src="../results/figures/ieee_fig3_adaptation_curves.png" alt="Adaptation curves"><figcaption>Fig. 3. Few-shot Ridge adaptation across all six coordinates (0% to 25%).</figcaption></figure>
 
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig3_adaptation_curves.png" alt="Adaptation Curves">
-  <div class="caption"><strong>Fig. 3.</strong> Cross-basin transfer performance recovery as local historical calibration budget increases (0% to 25%).</div>
-</div>
+<h3>Table IV: Multi-Horizon Decay (In-Basin Ridge MAE / <em>r</em>)</h3>
+<table>
+  <tr><th class="left">Site</th><th><em>L</em> = 1</th><th><em>L</em> = 2</th><th><em>L</em> = 3</th><th><em>L</em> = 6</th></tr>
+  <tr><td class="left">Maghreb (MG)</td><td>0.562 / 0.726</td><td>0.814 / 0.412</td><td>1.005 / &minus;0.146</td><td>1.004 / 0.058</td></tr>
+  <tr><td class="left">Sahel (SH)</td><td>0.530 / 0.751</td><td>0.671 / 0.594</td><td>0.799 / 0.293</td><td>0.876 / 0.201</td></tr>
+  <tr><td class="left">Horn of Africa (HA)</td><td>0.595 / 0.697</td><td>0.734 / 0.468</td><td>0.851 / 0.222</td><td>0.867 / 0.130</td></tr>
+  <tr><td class="left">Zambezi (ZL)</td><td>0.671 / 0.564</td><td>0.805 / 0.306</td><td>0.861 / &minus;0.079</td><td>0.895 / &minus;0.226</td></tr>
+  <tr><td class="left">Nile Basin (NB)</td><td>0.778 / 0.845</td><td>1.062 / 0.722</td><td>1.338 / 0.467</td><td>1.353 / 0.335</td></tr>
+  <tr><td class="left">Congo (CG)</td><td>0.702 / 0.799</td><td>1.094 / 0.543</td><td>1.371 / 0.217</td><td>1.423 / 0.212</td></tr>
+</table>
 
-<p>Crucially, as shown in Fig. 3, providing a nominal local calibration budget of just 25% (N &approx; 98 monthly observations) recovers over 50% of the lost transfer skill across all six basins, proving that massive historical archives are not strictly prerequisite for practical model re-anchoring.</p>
+<figure><img src="../results/figures/ieee_fig2_horizon_decay.png" alt="Horizon decay"><figcaption>Fig. 2. Multi-lead error growth for In-Basin Ridge across all six sites.</figcaption></figure>
 
-<h2>IV. Explainable AI & Feature Importance</h2>
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig4_feature_importance.png" alt="Feature Importance">
-  <div class="caption"><strong>Fig. 4.</strong> Permutation feature importance ranking showing the dominant climatic predictors of agricultural drought across Africa.</div>
-</div>
-<p>Permutation feature importance (Fig. 4) confirms that the current drought state (SPI-3) and 12-month annual memory contribute the greatest predictive weight (+0.07 to +0.09 MAE penalty when shuffled), followed by potential evapotranspiration and seasonal harmonics.</p>
+<h2>VI. Explainability &amp; VII. Hypothesis Testing</h2>
+<figure><img src="../results/figures/ieee_fig4_feature_importance.png" alt="Feature importance"><figcaption>Fig. 4. Mean permutation feature importance (spi3_current +0.401; spei3_current +0.394).</figcaption></figure>
+<figure><img src="../results/figures/ieee_fig5_spei_vs_spi.png" alt="SPI vs SMDA"><figcaption>Fig. 5. Forward Lead-1 predictability: SPI-3 vs. SMDA-3 (Gaussian SPEI-3).</figcaption></figure>
 
-<h2>V. Compound Drought-Heat Predictability</h2>
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig5_spei_vs_spi.png" alt="SPEI vs SPI">
-  <div class="caption"><strong>Fig. 5.</strong> Predictability comparison of meteorological drought (SPI-3) vs. compound heatwave moisture deficit (SPEI-3).</div>
-</div>
-<p>In Fig. 5, incorporating ERA5-Land potential evapotranspiration (SPEI-3) sharpens anomaly signals, allowing tree ensembles to track heatwave-amplified moisture stress with high fidelity.</p>
+<h3>Table V: Statistical Testing (Controlled Ridge vs. Persistence, <em>N</em> = 114, Clamped Bartlett Adjustment)</h3>
+<table>
+  <tr><th>Site</th><th>Ridge</th><th>Pers</th><th>&Delta;MAE</th><th>&rho;<sub>1</sub> (raw/clamp)</th><th><em>N</em><sub>eff</sub></th><th><em>t</em><sub>adj</sub></th><th><em>p</em><sub>unadj</sub></th><th><em>p</em><sub>adj</sub></th><th><em>q</em><sub>FDR</sub></th><th>Verdict (on <em>p</em><sub>adj</sub>)</th></tr>
+  <tr><td>MG</td><td><strong>0.5618</strong></td><td>0.7085</td><td>+0.1466</td><td>&minus;0.083/0.000</td><td>114.0</td><td>&minus;3.237</td><td>1.59e&minus;03</td><td>1.59e&minus;03</td><td>9.52e&minus;03</td><td><strong>Ridge Better*</strong></td></tr>
+  <tr><td>SH</td><td><strong>0.5297</strong></td><td>0.6844</td><td>+0.1547</td><td>0.149/0.149</td><td>84.4</td><td>&minus;2.802</td><td>1.49e&minus;03</td><td>6.32e&minus;03</td><td>1.90e&minus;02</td><td><strong>Ridge Better*</strong></td></tr>
+  <tr><td>NB</td><td><strong>0.7780</strong></td><td>0.9397</td><td>+0.1617</td><td>&minus;0.005/0.000</td><td>114.0</td><td>&minus;2.296</td><td>2.35e&minus;02</td><td>2.35e&minus;02</td><td>4.70e&minus;02</td><td>Better&dagger; (FDR <em>q</em>&lt;0.05)</td></tr>
+  <tr><td>CG</td><td>0.7015</td><td><strong>0.5680</strong></td><td>&minus;0.1335</td><td>0.309/0.309</td><td>60.2</td><td>+2.074</td><td>5.13e&minus;03</td><td>4.24e&minus;02</td><td>6.36e&minus;02</td><td>Pers Better&dagger;</td></tr>
+  <tr><td>ZL</td><td><strong>0.6714</strong></td><td>0.7399</td><td>+0.0685</td><td>&minus;0.215/0.000</td><td>114.0</td><td>&minus;1.601</td><td>1.12e&minus;01</td><td>1.12e&minus;01</td><td>1.35e&minus;01</td><td>n.s.</td></tr>
+  <tr><td>HA</td><td><strong>0.5953</strong></td><td>0.6391</td><td>+0.0438</td><td>0.033/0.033</td><td>106.7</td><td>&minus;0.951</td><td>3.28e&minus;01</td><td>3.44e&minus;01</td><td>3.44e&minus;01</td><td>n.s.</td></tr>
+</table>
 
-<h2>VI. Pairwise Transferability Matrix</h2>
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig6_pairwise_heatmap.png" alt="Pairwise Heatmap">
-  <div class="caption"><strong>Fig. 6.</strong> Full 6x6 pairwise cross-basin transfer matrix showing source-to-target transfer error (MAE).</div>
-</div>
-<p>Fig. 6 provides the first empirical 6x6 transferability matrix of Africa. Models trained in the Horn of Africa transfer smoothly to the Nile Basin (MAE = 0.364), while models trained in the Sahel fail when applied to the Mediterranean Maghreb (MAE = 0.749), highlighting strong atmospheric regime boundaries.</p>
+<h2>VIII. Pairwise Transfer, Conformal Bounds &amp; Cost-Loss Utility</h2>
+<figure><img src="../results/figures/ieee_fig6_pairwise_heatmap.png" alt="Pairwise heatmap"><figcaption>Fig. 6. Pairwise 6&times;6 cross-location Ridge transfer MAE matrix.</figcaption></figure>
+<figure><img src="../results/figures/ieee_fig7_conformal_series.png" alt="Conformal bounds"><figcaption>Fig. 7. Horn of Africa Split Conformal interval (q&#770; = 1.459, 93.0% empirical test coverage).</figcaption></figure>
+<figure><img src="../results/figures/ieee_fig8_cost_loss_curve.png" alt="Cost-Loss curve"><figcaption>Fig. 8. Out-of-sample Richardson&ndash;Thompson cost-loss value on Horn of Africa (peak V = +0.5257).</figcaption></figure>
 
-<h2>VII. Conformal Prediction Uncertainty Bounds</h2>
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig7_conformal_series.png" alt="Conformal Prediction">
-  <div class="caption"><strong>Fig. 7.</strong> Split Conformal Prediction 90% confidence bands across the Horn of Africa test era.</div>
-</div>
-<p>To eliminate unquantified risk, Fig. 7 applies Split Conformal Prediction. With a calibrated interval width of &plusmn;0.798, the model achieves 96.5% empirical test coverage, providing decision-makers with rigorous, non-parametric safety margins during extreme drought onset.</p>
+<h2>IX. Limitations &amp; X. Declarations, Licensing, and Ethics</h2>
+<p><strong>Data Attribution:</strong> Contains modified Copernicus Climate Change Service (C3S) ERA5 reanalysis information (1981&ndash;2024) [19] accessed via the Open-Meteo Historical Weather API [20] under CC BY 4.0. Neither the European Commission nor ECMWF is responsible for any use made of the Copernicus information. Code and benchmark tables carry the MIT License. AI tools (Python auditing scripts and Google Antigravity / Gemini) were disclosed under IEEE PSPB rules for code auditing and English editing.</p>
 
-<h2>VIII. Socioeconomic Cost-Loss Economic Value</h2>
-<div class="figure-box">
-  <img src="../results/figures/ieee_fig8_cost_loss_curve.png" alt="Cost Loss Curve">
-  <div class="caption"><strong>Fig. 8.</strong> Relative economic value curve V(C/L) of early warning decisions across action cost-loss ratios.</div>
-</div>
-<p>Fig. 8 evaluates the operational value under the Richardson-Thompson cost-loss model. The AI warning system delivers positive economic value across the entire operational spectrum (C/L from 0.1 to 0.8), reaching maximum economic value V = 1.0 at C/L = 0.5.</p>
-
-<h2>IX. Conclusion</h2>
-<p>This study established a continental-scale, low-resource benchmark for agricultural drought forecasting under geographic shift across six major African basins. Enforcing strict Leave-One-Basin-Out holdouts, we demonstrated that: (1) Geographic shift incurs an error penalty of up to +17.2%; (2) A modest local calibration budget of 25% recovers over half of the transfer deficit; (3) Conformal prediction guarantees 90% test coverage; (4) Pairwise mapping uncovers continental transfer corridors; and (5) Cost-loss analysis proves massive socioeconomic value for early warning operations.</p>
-
-<div class="references">
 <h2>References</h2>
-<ol>
-  <li>R. Pulwarty and M. Sivakumar, "Information systems in a changing climate: Early warnings and drought risk management," <em>Weather and Climate Extremes</em>, vol. 3, pp. 14&ndash;21, 2014.</li>
-  <li>J. Sheffield et al., "Translating radar and satellite-derived agricultural drought indices into action across Africa," <em>Nature Climate Change</em>, vol. 4, pp. 758&ndash;768, 2014.</li>
-  <li>C. Funk et al., "The climate hazards group infrared precipitation with stations," <em>Scientific Data</em>, vol. 2, p. 150066, 2015.</li>
-  <li>"A review on machine learning models for drought monitoring and forecasting," <em>Climate Risk Management</em>, vol. 47, p. 100758, 2025.</li>
-  <li>"The Maturation of AI in Drought Science," <em>Water Resources Research</em>, vol. 62, no. 2, 2026.</li>
-  <li>T. B. McKee et al., "The relationship of drought frequency and duration to time scales," in <em>Proc. 8th Conf. Applied Climatology</em>, 1993, pp. 179&ndash;183.</li>
-  <li>"Agricultural drought: A comprehensive review," <em>Journal of Hydrology: Regional Studies</em>, vol. 63, p. 103650, 2026.</li>
+<ol class="refs">
+  <li>R. S. Pulwarty and M. V. K. Sivakumar, <em>Weather Clim. Extremes</em>, vol. 3, pp. 14&ndash;21, 2014.</li>
+  <li>J. Sheffield et al., <em>Bull. Amer. Meteorol. Soc.</em>, vol. 95, no. 6, pp. 861&ndash;882, 2014.</li>
+  <li>C. Funk et al., <em>Sci. Data</em>, vol. 2, p. 150066, 2015.</li>
+  <li>T. B. McKee et al., <em>Proc. 8th Conf. Appl. Climatol.</em>, pp. 179&ndash;183, 1993.</li>
+  <li>S. M. Vicente-Serrano et al., <em>J. Clim.</em>, vol. 23, no. 7, pp. 1696&ndash;1718, 2010.</li>
+  <li>A. I. Ahmed Osman et al., <em>Clim. Risk Manag.</em>, vol. 50, p. 100758, 2025.</li>
+  <li>G. Ascenso et al., <em>Water Resour. Res.</em>, vol. 62, no. 4, p. e2025WR041828, 2026.</li>
+  <li>R. Guria et al., <em>J. Hydrol. Reg. Stud.</em>, vol. 66, p. 103650, 2026.</li>
+  <li>WMO, <em>State of the Climate in Africa 2023</em>, WMO-No. 1360, 2024.</li>
+  <li>S. J. Pan and Q. Yang, <em>IEEE Trans. Knowl. Data Eng.</em>, vol. 22, no. 10, pp. 1345&ndash;1359, 2010.</li>
+  <li>G. Bl&ouml;schl et al., Eds., <em>Runoff Prediction in Ungauged Basins</em>, Cambridge Univ. Press, 2013.</li>
+  <li>A. E. de Oliveira Luz et al., <em>Appl. Soft Comput.</em>, vol. 197, p. 115196, 2026.</li>
+  <li>M. Svoboda et al., <em>Bull. Amer. Meteorol. Soc.</em>, vol. 83, no. 8, pp. 1181&ndash;1190, 2002.</li>
+  <li>C. Guo et al., <em>Proc. ICML</em>, pp. 1321&ndash;1330, 2017.</li>
+  <li>E. Strubell et al., <em>Proc. ACL</em>, pp. 3645&ndash;3650, 2019.</li>
+  <li>L. Breiman, <em>Mach. Learn.</em>, vol. 45, no. 1, pp. 5&ndash;32, 2001.</li>
+  <li>C. J. C. Reason et al., <em>Int. J. Climatol.</em>, vol. 20, no. 11, pp. 1285&ndash;1327, 2000.</li>
+  <li>D. P. Rowell et al., <em>J. Clim.</em>, vol. 28, no. 24, pp. 9768&ndash;9788, 2015.</li>
+  <li>H. Hersbach et al., <em>Q. J. R. Meteorol. Soc.</em>, vol. 146, no. 730, pp. 1999&ndash;2049, 2020.</li>
+  <li>P. Zippenfenig, <em>Open-Meteo.com Weather API</em>, Zenodo, doi: 10.5281/zenodo.7970649, 2023.</li>
+  <li>M. Svoboda et al., <em>SPI User Guide</em>, WMO-No. 1090, 2012.</li>
+  <li>H. C. S. Thom, <em>Mon. Weather Rev.</em>, vol. 86, no. 4, pp. 117&ndash;122, 1958.</li>
+  <li>M. Abramowitz and I. A. Stegun, <em>Handbook of Mathematical Functions</em>, NBS, 1964.</li>
+  <li>J. C. Platt, in <em>Adv. Large Margin Classifiers</em>, MIT Press, pp. 61&ndash;74, 1999.</li>
+  <li>A. N. Angelopoulos and S. Bates, <em>Found. Trends Mach. Learn.</em>, vol. 16, no. 4, pp. 494&ndash;591, 2023.</li>
+  <li>J. C. Thompson, <em>Bull. Amer. Meteorol. Soc.</em>, vol. 33, no. 6, pp. 223&ndash;226, 1952.</li>
+  <li>D. S. Richardson, <em>Q. J. R. Meteorol. Soc.</em>, vol. 126, no. 563, pp. 649&ndash;667, 2000.</li>
+  <li>F. Pedregosa et al., <em>J. Mach. Learn. Res.</em>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
 </ol>
-</div>
-
-</div>
-</div>
-
 </body>
 </html>

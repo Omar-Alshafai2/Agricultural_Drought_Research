@@ -1,0 +1,7 @@
+basin_id,evaluated_model,model_mean_mae,persistence_mean_mae,mae_reduction,ci_95_lower,ci_95_upper,t_statistic,p_value_ttest,p_value_wilcoxon,rho1_raw,autocorr_lag1,n_effective,t_stat_adj,p_value_autocorr_adj,bh_fdr_q,bonferroni_significant,statistical_significance
+CG,Lasso,0.6619,0.568,-0.0939,-0.2056,0.0177,2.196,3.014e-02,3.554e-02,0.279,0.279,64.3,1.649,1.042e-01,1.042e-01,False,Not Statistically Significant
+HA,GradientBoosting,0.5364,0.6391,0.1027,-0.0056,0.211,-1.864,6.492e-02,2.214e-01,0.002,0.002,113.5,-1.86,6.557e-02,7.868e-02,False,Not Statistically Significant
+MG,Stacking_Ensemble,0.5397,0.7085,0.1687,0.0755,0.262,-3.547,5.680e-04,2.566e-03,-0.127,0.0,114.0,-3.547,5.680e-04,3.408e-03,True,Model Better (Bonf/FDR sig.)
+NB,ElasticNet,0.769,0.9397,0.1707,0.0294,0.3121,-2.367,1.961e-02,5.057e-02,-0.004,0.0,114.0,-2.367,1.961e-02,2.942e-02,False,Model Better (nominal p_adj < 0.05)
+SH,Stacking_Ensemble,0.498,0.6844,0.1864,0.0647,0.3081,-3.571,5.232e-04,1.177e-03,0.172,0.172,80.5,-3.002,3.584e-03,1.075e-02,True,Model Better (Bonf/FDR sig.)
+ZL,RandomForest,0.6024,0.7399,0.1375,0.0355,0.2394,-2.643,9.392e-03,1.791e-03,-0.062,0.0,114.0,-2.643,9.392e-03,1.878e-02,False,Model Better (nominal p_adj < 0.05)

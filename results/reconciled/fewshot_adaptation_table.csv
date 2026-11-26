@@ -1,0 +1,7 @@
+basin,in_basin_mae,zero_shot_mae,fivepc_mae,tenpc_mae,twentyfivepc_mae,recovery_at_5pct,recovery_at_10pct,recovery_at_25pct
+Congo Transition,0.7015,1.1066,1.1177,1.1104,1.1367,-2.7%,-0.9%,-7.4%
+Horn of Africa,0.5953,0.5996,0.5991,0.5985,0.5987,11.6%,25.6%,20.9%
+Maghreb Zone,0.5618,0.6395,0.6331,0.6265,0.6154,8.2%,16.7%,31.0%
+Nile Basin,0.778,1.0002,0.9993,0.9984,0.9993,0.4%,0.8%,0.4%
+Sahelian Belt,0.5297,0.5634,0.5636,0.563,0.5599,-0.6%,1.2%,10.4%
+Zambezi-Limpopo,0.6714,0.724,0.721,0.7097,0.6987,5.7%,27.2%,48.1%

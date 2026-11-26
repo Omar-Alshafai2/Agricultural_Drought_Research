@@ -1,94 +1,90 @@
-# Reliable Early Prediction of Agricultural Drought Under Geographic Shift
-### A Continental Low-Resource Benchmark for Data-Sparse African Basins
+# Agricultural Drought Precursor Forecasting Under Geographic Shift: Six African Basin Locations
 
-[![Preprint: ESS Open Archive](https://img.shields.io/badge/Preprint-10.22541%2Fessoar.15011075%2Fv1-blue.svg)](https://essopenarchive.org/doi/full/10.22541/essoar.15011075/v1)
-[![ORCID: Omar Alshafai](https://img.shields.io/badge/ORCID-0009--0008--1905--7628-green.svg)](https://orcid.org/0009-0008-1905-7628)
-[![Hardware: Low-Compute (<15MB RAM)](https://img.shields.io/badge/Hardware-Low--Compute%20(<15MB%20RAM)-brightgreen.svg)](#hardware-design)
-[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
-**Author:** Omar Abdelfattah Rashad Ismail Alshafai  
-**Affiliation:** Independent Researcher, Egypt  
-**Contact:** [omar0alshafai@gmail.com](mailto:omar0alshafai@gmail.com) | [ORCID Profile](https://orcid.org/0009-0008-1905-7628)  
-**Preprint:** [https://essopenarchive.org/doi/full/10.22541/essoar.15011075/v1](https://essopenarchive.org/doi/full/10.22541/essoar.15011075/v1)  
+**Author:** Omar Abdelfattah Rashad Ismail Alshafai (Independent Researcher, Cairo, Egypt)  
+**ORCID:** `0009-0008-1905-7628` | **Preprint (v1):** ESS Open Archive (`10.22541/essoar.15011075/v1`)  
+**Target Journal:** *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)*  
+**Repository:** https://github.com/Omar-Alshafai2/Agricultural_Drought_Research
 
 ---
 
-## 1. Project Overview
+## Overview
 
-Agricultural drought poses severe threats to food security, particularly across vulnerable agricultural systems in Africa where ground-based weather observation networks are sparse. While recent machine learning (ML) literature exhibits high accuracy in predicting drought indices, existing studies predominantly evaluate models within the **same geographical domain** using standard random or chronologically shuffled cross-validation.
+This repository provides the complete, leak-free computational pipeline, verified tabular outputs, publication figures, and submission manuscripts accompanying:
 
-This research project tests the **geographic generalization** and **data-efficiency** of drought forecasting models under strict spatiotemporal separation:
-1. **Geographic Shift**: How severely does a drought forecasting model degrade when evaluated on an entirely unseen geographic region?
-2. **Few-Shot Local Calibration**: Can a modest budget of local historical observations (e.g., 5%, 10%, 25%) restore model utility without requiring complex, computationally prohibitive architectures?
-3. **Operational Reliability**: Evaluating not only statistical fit ($R^2$, RMSE, MAE) but also critical drought-event classification, false alarm ratios, Brier scores, and probability calibration.
+> **Reliable Seasonal Prediction of Agricultural Drought Precursors Under Geographic Shift: A Multi-Location Benchmark Across Six African Basins**
 
----
+The benchmark evaluates **10 forecasting architectures** (Climatology, Persistence AR1, Ridge, Lasso, ElasticNet, SVR-RBF, Random Forest, ExtraTrees, Gradient Boosting, and a 5-fold chronological OOF Calibrated Stacking Ensemble) across **44 years (1981–2024)** of Copernicus ECMWF ERA5 daily reanalysis retrieved via Open-Meteo at **six representative single-coordinate African locations**:
+- **Nile Basin (NB):** `12.0°N, 32.5°E`
+- **Sahelian Belt (SH):** `14.5°N, 0.5°E`
+- **Zambezi–Limpopo (ZL):** `16.5°S, 28.5°E`
+- **Maghreb Zone (MG):** `34.0°N, 5.0°W`
+- **Congo Transition (CG):** `0.5°N, 22.0°E`
+- **Horn of Africa (HA):** `4.5°N, 42.0°E`
 
-## 2. Research Principles
-
-- **Preregistration & Rigor**: Fix definitions, splits, and metrics *before* inspecting test set performance to eliminate data snooping.
-- **Strict Leakage Prevention**:
-  - Spatial independence: Test regions contribute zero training samples.
-  - Temporal causality: Features at forecast time $t$ use only information available strictly before $t$.
-  - Adaptation separation: Calibration data from target regions must strictly precede the target evaluation window.
-- **Hardware-Aware Design**: Optimized for low-compute environments (e.g., dual-core Celeron / 2 GB RAM locally; free-tier cloud runtime for larger batch aggregation). No heavy neural networks or GPU dependencies required.
+> **Explicit Scope Notice:** All results evaluate six single-coordinate ERA5 grid cells rather than multi-pixel catchment polygon averages.
 
 ---
 
-## 3. Directory Structure
+## Key Verified Findings (Test Era: Jan 2015–Jun 2024, $N = 114$ months/site)
+
+1. **Geographic Distribution Shift (Controlled Ridge, Lead 1):** Zero-shot Leave-One-Basin-Out (LORO) transfer increases Lead-1 MAE by $+0.72\%$ (HA), $+6.36\%$ (SH), $+7.83\%$ (ZL), $+13.83\%$ (MG), $+28.56\%$ (NB), and $+57.75\%$ in equatorial humid Congo (CG).
+2. **Complete Few-Shot Adaptation Recovery ($25\%$ budget, $N = 99$ pre-2015 months):** Recovers $+48.1\%$ of lost Ridge skill in ZL, $+31.0\%$ in MG, $+20.9\%$ in HA, $+10.4\%$ in SH, $+0.4\%$ in NB, and $-7.4\%$ in CG.
+3. **Statistical Significance (Bartlett-Adjusted Paired Tests, Bonferroni $\alpha^* = 0.00833$):** Controlled Ridge significantly outperforms persistence in Maghreb ($p_{\text{adj}} = 0.0016$) and Sahel ($p_{\text{adj}} = 0.0063$), reaches nominal/FDR significance in Nile ($p_{\text{adj}} = 0.0235, q = 0.047$), is non-significant in Zambezi ($p_{\text{adj}} = 0.112$) and Horn ($p_{\text{adj}} = 0.344$), while persistence outperforms ML in humid Congo ($p_{\text{adj}} = 0.0424$).
+4. **Tail-Shrinkage Paradox & Calibration:** Continuous ML reduces Lead-1 MAE across five semi-arid/monsoonal sites but exhibits lower thresholded $\hat{y} \le -1.0$ $F_1$-scores ($0.30$–$0.43$) than raw persistence ($0.44$–$0.60$) in dryland sites; empirical Platt calibration lowers Ridge ECE to $0.054$–$0.113$ (mean $0.089$).
+5. **Empirical Conformal Bounds & Leak-Free Economic Utility (Horn of Africa):** Split Conformal Prediction ($\hat{q} = 1.459$, nominal $90\%$ target) achieves **$93.0\%$ empirical test coverage** ($106/114$ months). Strictly out-of-sample Platt-calibrated Ridge achieves positive Richardson–Thompson relative economic value over $C/L \in [0.05, 0.40]$ (peaking at **$V = +0.5257$** near base rate $s = 0.1404$), whereas uncalibrated sigmoid probabilities drop negative ($V = -0.1094$ at $C/L = 0.20$).
+6. **Hardware Footprint:** Full execution runs deterministically (`random_state=42`, `n_jobs=1`) on a single CPU in `<5 min` and `<350 MB` RAM.
+
+---
+
+## Repository Structure
 
 ```text
-Agricultural_Drought_Research/
-├── README.md                 # Project summary and quickstart
-├── research_protocol.md      # Frozen experimental design & hypotheses
-├── literature_review.md      # Systematic comparison matrix & literature synthesis
-├── references.bib            # BibTeX reference archive
+├── REVISED_SOURCE_CODE/               # Reconciled leak-free scientific pipeline
+│   ├── fetch_real_satellite_data.py   # Open-Meteo ERA5 archive extraction (1981-2024)
+│   ├── build_continental_features.py  # 1981-2010 frozen SPI-3 / SMDA-3 & 16 causal features
+│   ├── train_continental_benchmark.py # 10 models, LORO zero-shot, few-shot, 4 leads
+│   ├── explainability_and_stats.py    # Permutation FI, Bartlett-clamped stats, SPI-3 vs SMDA-3
+│   ├── advanced_frontiers.py          # Pairwise 6x6 matrix, split conformal, OOF cost-loss
+│   └── evaluate.py                    # Core deterministic regression & event metrics
 ├── data/
-│   ├── raw/                  # Download manifests and raw point/grid samples
-│   ├── processed/            # Compact tabular features (lagged climate + SPI targets)
-│   └── data_dictionary.md    # Metadata, feature definitions, and units
-├── notebooks/                # Executable step-by-step exploration (Jupyter/Colab)
-│   ├── 01_data_audit.ipynb
-│   ├── 02_drought_index.ipynb
-│   ├── 03_baselines.ipynb
-│   ├── 04_geographic_transfer.ipynb
-│   └── 05_reliability_analysis.ipynb
-├── src/                      # Reproducible Python modules
-│   ├── prepare_data.py       # CHIRPS retrieval & aggregation
-│   ├── build_features.py     # Lagged predictor matrix & SPI computation
-│   ├── train_baselines.py    # Climatology, Persistence, Linear, Small RF/GBDT
-│   ├── evaluate.py           # Metrics (MAE, F1, Brier, Calibration)
-│   └── plots.py              # Publication-ready figures & spatial maps
+│   ├── raw/real_satellite_africa_1981_2024.csv   # 3,168 monthly rows (0 NaNs)
+│   └── processed/real_drought_master.csv         # 3,060 aligned rows (396 train + 114 test/site)
 ├── results/
-│   ├── metrics.csv           # Tabulated benchmark scores
-│   ├── experiment_log.csv    # Run logs and parameter tracking
-│   └── figures/              # High-resolution publication plots
-├── paper/                    # Manuscript drafts
-│   ├── outline.md            # Target journal outline and section breakdown
-│   ├── methods.md            # Detailed methodology section
-│   ├── results.md            # Empirical findings & ablation tables
-│   └── limitations.md        # Honest boundary conditions & negative results
-└── environment/
-    └── requirements.txt      # Lightweight dependencies (numpy, pandas, scikit-learn, etc.)
+│   ├── reconciled/                    # All verified benchmark CSVs & statistical tables
+│   └── figures/                       # ieee_fig1..ieee_fig8.png publication figures
+├── paper/                             # LaTeX, BibTeX, Markdown, HTML, cover letter, highlights
+├── compute_tables.py                  # Table reconciliation & hyperparameter summary
+├── generate_reconciled_figures.py     # Generates ieee_fig1..ieee_fig8.png from CSVs
+├── generate_revised_pdf.py            # Builds REVISED_MANUSCRIPT.pdf
+├── generate_revised_docx.py           # Builds REVISED_MANUSCRIPT.docx
+├── generate_cover_letter_pdf.py       # Builds paper/cover_letter.pdf (IEEE JSTARS)
+├── generate_pdf.py                    # Syncs paper/research_paper.pdf with REVISED_MANUSCRIPT.pdf
+├── references.bib                     # 28 verified BibTeX citations
+└── src/                               # Archived initial exploratory scripts (superseded)
 ```
 
 ---
 
-## 4. Hardware Strategy
+## Quick Reproduction
 
-| Environment | Purpose |
-| :--- | :--- |
-| **Local Machine (2 GB RAM)** | Protocol editing, manuscript drafting, lightweight unit tests, small CSV manipulation, generating Matplotlib plots. |
-| **Cloud Runtimes (e.g., Colab)** | Gridded CHIRPS data retrieval, monthly spatial aggregation, baseline & tree model cross-validation. |
-| **Storage Hygiene** | Raw regional rasters are aggregated to tabular timeseries ($< 50 \text{ MB}$) before committing locally. |
+```bash
+python REVISED_SOURCE_CODE/fetch_real_satellite_data.py
+python REVISED_SOURCE_CODE/build_continental_features.py
+python REVISED_SOURCE_CODE/train_continental_benchmark.py
+python REVISED_SOURCE_CODE/explainability_and_stats.py
+python REVISED_SOURCE_CODE/advanced_frontiers.py
+python compute_tables.py
+python generate_reconciled_figures.py
+python generate_revised_pdf.py
+python generate_revised_docx.py
+```
 
 ---
 
-## 5. Permitted Model Stack
+## Data Attribution & License
 
-1. **Climatology Baseline**: Historical day-of-year / month empirical distribution.
-2. **Persistence Baseline**: Current index conditions held constant.
-3. **Linear & Regularized Regression**: Ridge ($L_2$) and Lasso ($L_1$) models for transparent, interpretable baselines.
-4. **Constrained Random Forest**: Shallow ensemble ($\le 100$ trees, max depth $\le 8$) to capture nonlinear interactions without RAM blowup.
-5. **Lightweight Gradient Boosting**: LightGBM or compact XGBoost for state-of-the-art tabular benchmark.
-6. **Probability Calibration**: Platt scaling (logistic calibration) and Isotonic regression on predicted drought probabilities.
+- **Earth Observation Data:** Contains modified Copernicus Climate Change Service (C3S) ERA5 reanalysis information (1981–2024; Hersbach et al., 2020) accessed via the Open-Meteo Historical Weather API (Zippenfenig, 2023) under **Creative Commons Attribution 4.0 (CC BY 4.0)**. Neither the European Commission nor ECMWF is responsible for any use made of the Copernicus information.
+- **Software & Derived Tables:** Released under the [MIT License](LICENSE).

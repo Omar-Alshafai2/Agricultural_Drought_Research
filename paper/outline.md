@@ -1,85 +1,12 @@
-# Research Manuscript Blueprint & Section Outline
+# Manuscript Structure Outline (IEEE JSTARS Submission)
 
-**Target Venue Type**: Hydrology / Climate Risk / Remote Sensing Journal  
-*(e.g., Journal of Hydrology: Regional Studies, Climate Risk Management, or Agricultural Water Management)*  
-**Proposed Title**: *Reliable Drought Forecasting Under Geographic Shift: A Low-Resource Benchmark for Data-Sparse African Regions*
-
----
-
-## Abstract
-- **Context**: Rapid growth of machine learning for agricultural drought early warning, juxtaposed with the reality that most models are evaluated locally without spatial out-of-distribution stress-testing.
-- **Problem**: In data-sparse African environments, models must often be transferred from data-rich reference zones. How severely do low-resource models deteriorate under geographic shift, and can tiny local historical adaptation budgets restore utility?
-- **Method**: Strict leave-one-region-out benchmarking across four distinct African agro-climatic zones (East Africa, Sahel, Southern Africa, North Africa) using CHIRPS precipitation (1981–2024). Models evaluated include climatology, persistence, regularized linear models, and constrained random forests under $0\%$, $5\%$, $10\%$, and $25\%$ target-region historical calibration.
-- **Key Findings**: *(To be populated upon empirical experiment completion)*
-  - Quantification of the generalization drop ($\Delta \text{MAE}, \Delta \text{F1}$).
-  - Required calibration sample size for threshold recovery.
-  - Probability calibration error (ECE) under spatial shift.
-- **Significance**: Delivers an open, low-compute benchmark protocol proving that expensive deep learning architectures are not mandatory for reliable, calibrated early warnings.
-
----
-
-## 1. Introduction
-- **1.1 The Challenge of Agricultural Drought in Africa**: Human impacts, vulnerability of rainfed agriculture, lack of dense meteorological station networks.
-- **1.2 The Methodological Mirage in AI Drought Literature**: Current dominance of random cross-validation, lack of true spatial out-of-distribution holdouts, pervasive leakage risks.
-- **1.3 Low-Compute Realities**: Why deep neural nets (transformers, large LSTMs) pose reproducibility and operational barriers in resource-constrained national hydromet services.
-- **1.4 Research Objectives & Novelty**:
-  - Quantifying degradation across distinct atmospheric regimes.
-  - Investigating sample efficiency of few-shot local re-calibration.
-  - Benchmarking probabilistic reliability and calibration alongside standard regression metrics.
-
----
-
-## 2. Study Areas and Data
-- **2.1 Agro-Ecological Zones**:
-  - Bimodal East Africa (Horn of Africa).
-  - Unimodal Sahelian semi-arid belt.
-  - Subtropical Southern Africa.
-  - Mediterranean-transition North Africa.
-- **2.2 CHIRPS Gridded Precipitation Record**: 1981–2024 monthly series, resolution, station blending properties, validation history in Africa.
-- **2.3 Standardized Precipitation Index Formulation**: Mathematical definition of SPI-3, two-parameter Gamma fitting, zero-precipitation correction, and standard normal quantile transformation.
-
----
-
-## 3. Methodology & Benchmark Protocol
-- **3.1 Anti-Leakage Experimental Design**:
-  - Chronological holdout: 1981–2014 (training/calibration era) vs. 2015–2024 (unseen test era).
-  - Spatial holdout: Leave-One-Region-Out (LORO).
-- **3.2 Model Hierarchy**:
-  - Climatology & Persistence (strict physical reference).
-  - Ridge & Lasso Regularized Linear Baselines.
-  - Constrained Random Forest (depth-limited, low RAM footprint).
-- **3.3 Few-Shot Adaptation Regimes**:
-  - Zero-shot ($0\%$ target data).
-  - $5\%$, $10\%$, and $25\%$ pre-test historical samples.
-- **3.4 Evaluation Metrics**:
-  - Regression: MAE, RMSE, Pearson $r$.
-  - Detection: Precision, Recall (POD), F1, Threat Score (CSI).
-  - Calibration: Brier Score, Expected Calibration Error (ECE), Reliability Curves.
-
----
-
-## 4. Results
-- **4.1 Baseline Performance within Native Regions (In-Distribution)**: Table 1.
-- **4.2 The Cost of Geographic Shift (Zero-Shot Transfer)**: Table 2, Figure 1.
-- **4.3 Marginal Returns of Local Historical Calibration Data**: Figure 2 (Learning curves across budgets).
-- **4.4 Warning Reliability & False Alarm Analysis**: Figure 3 (Reliability diagrams & ECE breakdown).
-
----
-
-## 5. Discussion
-- **5.1 Why Do Models Fail Across Geographic Boundaries?**: Differences in rainfall seasonality, teleconnection dominance (ENSO vs. IOD vs. NAO), and rainfall distribution tails.
-- **5.2 The Practical Value of Low-Compute Modeling**: Demonstrating that small, calibrated tree ensembles can rival or exceed uncalibrated complex models without GPU infrastructure.
-- **5.3 Policy & Operational Early-Warning Implications**: What this means for regional food security early-warning networks (FEWS NET, ICPAC, AGRHYMET).
-
----
-
-## 6. Limitations and Future Work
-- **6.1 Rainfall-Only Proxy Limitation**: SPI-3 measures meteorological deficits, not total soil moisture or crop yield losses (evapotranspiration and soil texture effects).
-- **6.2 Gridded Satellite Uncertainty**: Inherent satellite retrieval uncertainties in complex topography.
-- **6.3 Next Steps**: Incorporating low-footprint reanalysis temperature (SPEI) and NASA SMAP soil moisture validation.
-
----
-
-## 7. Conclusion & Open Science Statement
-- Summary of verified benchmark results.
-- Open repository link (code, data pipelines, notebooks, and model checkpoints).
+- **Section I — Introduction:** Operational drought forecasting, geographic evaluation bias, tail-shrinkage vs. continuous error, compute accessibility, and six core contributions.
+- **Section II — Study Locations and Earth Observation Data:** Explicit single-coordinate scope notice; six representative African hydroclimates (NB, SH, ZL, MG, CG, HA); Copernicus ECMWF ERA5 extraction via Open-Meteo (1981–2024); simplified PET surrogate formula.
+- **Section III — Mathematical Formulation and Anti-Leakage Protocol:** 1981–2010 frozen Gamma SPI-3 and Gaussian SMDA-3 (`spei3_current`); 16 strictly causal predictors in `FEATURE_COLS`; aligned sample count (`N=114` test months = `120 - 6`), LORO holdouts, and contiguous few-shot budgets (`19, 39, 99` months).
+- **Section IV — Machine Learning Benchmark Suite:** Hyperparameter table for all 10 architectures (Table I in text / `tab:hyperparams`); distinction between hard thresholding ($\hat{y} \le -1.0$) and Platt probability calibration.
+- **Section V — Experimental Results and Analysis:** In-basin benchmark & Tail-Shrinkage Paradox (`tab:in_basin`, Fig. 1); LORO Ridge transfer penalty (`tab:transfer_penalty`); complete 6-site few-shot recovery (`tab:fewshot`, Fig. 3); multi-lead decay (`tab:lead_decay`, Fig. 2).
+- **Section VI — Explainable AI and SPI-3 vs. SMDA-3:** Permutation Feature Importance (Fig. 4) and forward SPI-3 vs. SMDA-3 predictability with `spei3_current` ablation (Fig. 5).
+- **Section VII — Statistical Significance and Hypothesis Testing:** Conservative clamped Bartlett adjustment, Bonferroni ($\alpha^*=0.00833$), BH-FDR on $p_{\text{adj}}$, and lowest-MAE sensitivity checks (`tab:stats`).
+- **Section VIII — Pairwise Transfer, Conformal Bounds, and Cost-Loss Value:** $6 \times 6$ Ridge heatmap (Fig. 6), Horn of Africa empirical 93.0% conformal intervals ($\hat{q}=1.459$, Fig. 7), and out-of-sample Platt Ridge Cost-Loss utility (`tab:costloss`, Fig. 8).
+- **Section IX — Discussion, Study Limitations, and Reproducibility:** Regime-dependent behavior, 5 key limitations, CPU hardware specs, metric equations.
+- **Section X — Declarations, Licensing, and Ethics:** Open-Meteo CC BY 4.0 & Copernicus C3S/ECMWF notice, MIT code license, IEEE PSPB Generative AI disclosure, conflict of interest, and ESS Open Archive v1 preprint disclosure.

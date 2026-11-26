@@ -1,51 +1,12 @@
-# Section 3: Methodology and Benchmark Protocol
+# Benchmark Methodology Summary
 
-## 3.1 Mathematical Formulation of the Target Index
+See `paper/ieee_manuscript.tex` (Sections II–IV) and `REVISED_SOURCE_CODE/` for exact implementation details.
 
-To ensure reproducibility and comparability across heterogeneous climatological regimes, we adopt the 3-month Standardized Precipitation Index ($\text{SPI-3}$) as the primary forecast target. $\text{SPI-3}$ quantifies precipitation anomalies over an accumulated 90-day window, capturing medium-term moisture stress relevant to rainfed agricultural cycles.
-
-For a given geographic region $r$ and monthly time index $t$, accumulated precipitation is:
-$$A_{r,t} = \sum_{k=0}^{2} P_{r,t-k}$$
-
-A two-parameter Gamma distribution $\Gamma(\alpha_{r,m}, \beta_{r,m})$ is fitted to the 30-year climatological baseline period (1981–2010) independently for each calendar month $m \in \{1, \dots, 12\}$:
-$$g(A; \alpha, \beta) = \frac{1}{\beta^\alpha \Gamma(\alpha)} A^{\alpha - 1} \exp\left(-\frac{A}{\beta}\right), \quad A > 0$$
-
-Maximum likelihood estimation following Thom's approximation is used to determine shape ($\alpha$) and scale ($\beta$):
-$$D = \ln(\bar{A}) - \frac{1}{N} \sum_{i=1}^N \ln(A_i)$$
-$$\hat{\alpha} = \frac{1 + \sqrt{1 + 4D/3}}{4D}, \quad \hat{\beta} = \frac{\bar{A}}{\hat{\alpha}}$$
-
-The cumulative probability $H(A)$ accounts for zero-precipitation months ($q = P(A = 0)$):
-$$H(A) = q + (1 - q) G(A)$$
-where $G(A) = \frac{1}{\Gamma(\alpha)} \int_0^{A/\beta} t^{\alpha - 1} e^{-t} dt$. The cumulative distribution $H(A)$ is subsequently mapped to standard normal quantiles $Z \sim \mathcal{N}(0, 1)$ via the Abramowitz and Stegun rational approximation:
-$$\text{SPI}_{r,t} = \Phi^{-1}(H(A_{r,t}))$$
-
-Drought events are classified according to WMO guidelines:
-$$Y_{r,t} = \mathbb{I}(\text{SPI}_{r,t} \le -1.0)$$
-
----
-
-## 3.2 Feature Construction and Anti-Leakage Protocol
-
-All predictors are strictly lagged to reflect operational forecasting constraints at lead times $L \in \{1, 2, 3\}$ months ahead:
-1. **Precipitation Lags**: Monthly totals at lags $t, t-1, t-2, t-3, t-6, t-12$.
-2. **Current State**: $\text{SPI-3}_t$.
-3. **Harmonic Seasonality**: Cyclical calendar features $\sin(2\pi m / 12)$ and $\cos(2\pi m / 12)$.
-
-### Strict Spatiotemporal Partitioning
-- **Chronological Separation**: 1981–2014 ($N = 408$ months per zone) is dedicated to model training and calibration. The final decade, 2015–2024 ($N = 120$ months per zone), is strictly reserved as an unseen evaluation horizon.
-- **Spatial Separation (Leave-One-Region-Out, LORO)**: For any target evaluation region $R_{\text{target}}$, the model is trained exclusively on source regions $\{R \setminus R_{\text{target}}\}$.
-- **Causal Local Adaptation**: When evaluating few-shot adaptation budgets $B_{\text{local}} \in \{5\%, 10\%, 25\%\}$, historical samples are drawn exclusively from the target region's 1981–2014 archive. The 2015–2024 evaluation window remains completely unobserved.
-
----
-
-## 3.3 Model Architecture Hierarchy
-
-In accordance with our low-resource hardware constraints ($\le 2\text{ GB RAM}$), we employ a parsimonious model hierarchy:
-
-1. **Climatology Baseline**: Constant prediction of the climatological mean ($\hat{y} = 0.0$) and historical empirical drought frequency $\hat{p} = \bar{Y}_{\text{train}}$.
-2. **Persistence Baseline**: $\hat{y}_{t+L} = \text{SPI-3}_t$.
-3. **Regularized Linear Ridge Regression**:
-   $$\min_{\mathbf{w}} \|\mathbf{y} - \mathbf{X}\mathbf{w}\|_2^2 + \lambda \|\mathbf{w}\|_2^2$$
-   solved in closed form with explicit $L_2$ regularization ($\lambda = 10.0$) and online feature standardization.
-4. **Constrained Random Forest**: Shallow ensemble ($T = 50$ trees, max depth $d = 6$, min samples per leaf $n_{\text{leaf}} = 5$) designed to prevent overfitting and eliminate RAM spikes.
-5. **Probability Calibration**: Continuous index forecasts $\hat{y}$ are converted to drought probabilities $\hat{p} = \sigma(-(\hat{y} + 1.0))$ and calibrated via empirical bin partitioning.
+1. **Locations & Data Source:** Six single-coordinate ERA5 grid cells (NB, SH, ZL, MG, CG, HA) extracted for 1981–2024 (`528` months/site, `3,168` total monthly rows) from Copernicus ECMWF ERA5 via Open-Meteo (`archive-api.open-meteo.com/v1/archive`, CC BY 4.0).
+2. **Drought Indices:**
+   - **SPI-3:** Two-parameter Gamma fit via Thom MLE (1981–2010 calendar-month baseline), zero-precipitation correction, and Abramowitz–Stegun inverse normal mapping clipped to `[-4.0, +4.0]`.
+   - **SMDA-3 (`spei3_current`):** Calendar-month Gaussian $z$-score of 3-month $P - \text{PET}$ relative to 1981–2010 using a simplified temperature-scaled Thornthwaite-type surrogate (`den = 15.0` with solar declination adjustment).
+3. **16 Causal Features (`FEATURE_COLS`) at Origin $t_0$:** `precip_mm`, `temp_c`, `pet_mm`, `p_minus_pet`, `precip_lag1/2/3/6/12`, `temp_lag1/2`, `pet_lag1`, `sin_month`, `cos_month`, `spi3_current`, `spei3_current`.
+4. **Aligned Splits (`3,060` rows):** Drop `1981` (12-month warmup) and `Jul–Dec 2024` (6-month forward horizon bounds) -> `396` pre-2015 train/calibration months (`1982–2014`) + `114` held-out test months (`Jan 2015–Jun 2024`) per site.
+5. **10 Evaluated Models:** Climatology, Persistence (AR1), Ridge ($\alpha=10.0$), Lasso ($\alpha=0.01$), ElasticNet ($\alpha=0.01, l_1=0.5$), SVR-RBF ($C=1.0$), Random Forest, ExtraTrees, Gradient Boosting, and 5-fold chronological OOF `CalibratedStackingRegressor`.
+6. **Hypothesis Tests:** Two-sided paired Student $t$ and Wilcoxon signed-rank tests with one-sided clamped Bartlett adjustment $\hat{\rho}_1^+ = \max(0, \min(0.9, \hat{\rho}_1))$, Bonferroni ($\alpha^*=0.00833$), and BH-FDR on `p_value_autocorr_adj`.

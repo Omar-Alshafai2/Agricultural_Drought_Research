@@ -1,0 +1,103 @@
+table_number,basin_or_region,metric_name,model_name,original_manuscript_value,verified_recalculated_value,discrepancy_delta,percent_difference,status,root_cause
+Table I,CG,Climatology MAE,Climatology,0.6578,2.4287,1.7709,269.22,MAJOR_DISCREPANCY,Manuscript retained synthetic run baseline; real ERA5 climatology has higher variance.
+Table I,CG,Persistence MAE,Persistence,0.3653,0.568,0.2027,55.49,MAJOR_DISCREPANCY,Manuscript retained synthetic persistence MAE; real persistence error is higher on real data.
+Table I,CG,ML Suite Best MAE,Stacking Ensemble,0.2869,1.207,0.9201,320.7,MAJOR_DISCREPANCY,Desynchronization: manuscript numbers were generated from synthetic dataset; not updated after real ERA5 execution.
+Table I,CG,Pearson r,Stacking Ensemble,0.9183,0.5588,-0.3595,-39.15,MAJOR_DISCREPANCY,Desynchronization: correlation in real data differs from synthetic data generator.
+Table I,CG,F1-Score,Stacking Ensemble,0.9565,0.8984,-0.0581,-6.07,MAJOR_DISCREPANCY,Desynchronization: synthetic drought event distribution differed from real ERA5 SPI-3 tail occurrences.
+Table I,CG,Brier Score,Stacking Ensemble,0.0583,0.1363,0.078,133.79,MAJOR_DISCREPANCY,Desynchronization: Platt-calibrated probability Brier score evaluated on real data.
+Table I,HA,Climatology MAE,Climatology,1.2835,0.8791,-0.4044,-31.51,MAJOR_DISCREPANCY,Manuscript retained synthetic run baseline; real ERA5 climatology has higher variance.
+Table I,HA,Persistence MAE,Persistence,0.3657,0.6391,0.2734,74.76,MAJOR_DISCREPANCY,Manuscript retained synthetic persistence MAE; real persistence error is higher on real data.
+Table I,HA,ML Suite Best MAE,ExtraTrees,0.2977,0.603,0.3053,102.55,MAJOR_DISCREPANCY,Desynchronization: manuscript numbers were generated from synthetic dataset; not updated after real ERA5 execution.
+Table I,HA,Pearson r,ExtraTrees,0.9376,0.6919,-0.2457,-26.21,MAJOR_DISCREPANCY,Desynchronization: correlation in real data differs from synthetic data generator.
+Table I,HA,F1-Score,ExtraTrees,0.9917,0.3478,-0.6439,-64.93,MAJOR_DISCREPANCY,Desynchronization: synthetic drought event distribution differed from real ERA5 SPI-3 tail occurrences.
+Table I,HA,Brier Score,ExtraTrees,0.0741,0.1022,0.0281,37.92,MAJOR_DISCREPANCY,Desynchronization: Platt-calibrated probability Brier score evaluated on real data.
+Table I,MG,Climatology MAE,Climatology,1.0203,0.8595,-0.1608,-15.76,MAJOR_DISCREPANCY,Manuscript retained synthetic run baseline; real ERA5 climatology has higher variance.
+Table I,MG,Persistence MAE,Persistence,0.4606,0.7085,0.2479,53.82,MAJOR_DISCREPANCY,Manuscript retained synthetic persistence MAE; real persistence error is higher on real data.
+Table I,MG,ML Suite Best MAE,Stacking Ensemble,0.3337,0.5397,0.206,61.73,MAJOR_DISCREPANCY,Desynchronization: manuscript numbers were generated from synthetic dataset; not updated after real ERA5 execution.
+Table I,MG,Pearson r,Stacking Ensemble,0.9226,0.7322,-0.1904,-20.64,MAJOR_DISCREPANCY,Desynchronization: correlation in real data differs from synthetic data generator.
+Table I,MG,F1-Score,Stacking Ensemble,0.9556,0.4348,-0.5208,-54.5,MAJOR_DISCREPANCY,Desynchronization: synthetic drought event distribution differed from real ERA5 SPI-3 tail occurrences.
+Table I,MG,Brier Score,Stacking Ensemble,0.0899,0.1336,0.0437,48.61,MAJOR_DISCREPANCY,Desynchronization: Platt-calibrated probability Brier score evaluated on real data.
+Table I,NB,Climatology MAE,Climatology,0.8493,1.558,0.7087,83.45,MAJOR_DISCREPANCY,Manuscript retained synthetic run baseline; real ERA5 climatology has higher variance.
+Table I,NB,Persistence MAE,Persistence,0.3983,0.9397,0.5414,135.93,MAJOR_DISCREPANCY,Manuscript retained synthetic persistence MAE; real persistence error is higher on real data.
+Table I,NB,ML Suite Best MAE,Ridge Regression,0.3014,0.778,0.4766,158.13,MAJOR_DISCREPANCY,Desynchronization: manuscript numbers were generated from synthetic dataset; not updated after real ERA5 execution.
+Table I,NB,Pearson r,Ridge Regression,0.9281,0.8446,-0.0835,-9.0,MAJOR_DISCREPANCY,Desynchronization: correlation in real data differs from synthetic data generator.
+Table I,NB,F1-Score,Ridge Regression,0.9167,0.8034,-0.1133,-12.36,MAJOR_DISCREPANCY,Desynchronization: synthetic drought event distribution differed from real ERA5 SPI-3 tail occurrences.
+Table I,NB,Brier Score,Ridge Regression,0.0622,0.1237,0.0615,98.87,MAJOR_DISCREPANCY,Desynchronization: Platt-calibrated probability Brier score evaluated on real data.
+Table I,SH,Climatology MAE,Climatology,0.8299,0.8748,0.0449,5.41,MAJOR_DISCREPANCY,Manuscript retained synthetic run baseline; real ERA5 climatology has higher variance.
+Table I,SH,Persistence MAE,Persistence,0.477,0.6844,0.2074,43.48,MAJOR_DISCREPANCY,Manuscript retained synthetic persistence MAE; real persistence error is higher on real data.
+Table I,SH,ML Suite Best MAE,Stacking Ensemble,0.3421,0.498,0.1559,45.57,MAJOR_DISCREPANCY,Desynchronization: manuscript numbers were generated from synthetic dataset; not updated after real ERA5 execution.
+Table I,SH,Pearson r,Stacking Ensemble,0.8845,0.7788,-0.1057,-11.95,MAJOR_DISCREPANCY,Desynchronization: correlation in real data differs from synthetic data generator.
+Table I,SH,F1-Score,Stacking Ensemble,0.8485,0.3158,-0.5327,-62.78,MAJOR_DISCREPANCY,Desynchronization: synthetic drought event distribution differed from real ERA5 SPI-3 tail occurrences.
+Table I,SH,Brier Score,Stacking Ensemble,0.0712,0.0764,0.0052,7.3,MAJOR_DISCREPANCY,Desynchronization: Platt-calibrated probability Brier score evaluated on real data.
+Table I,ZL,Climatology MAE,Climatology,0.9142,0.8626,-0.0516,-5.64,MAJOR_DISCREPANCY,Manuscript retained synthetic run baseline; real ERA5 climatology has higher variance.
+Table I,ZL,Persistence MAE,Persistence,0.4125,0.7399,0.3274,79.37,MAJOR_DISCREPANCY,Manuscript retained synthetic persistence MAE; real persistence error is higher on real data.
+Table I,ZL,ML Suite Best MAE,ExtraTrees,0.3188,0.6309,0.3121,97.9,MAJOR_DISCREPANCY,Desynchronization: manuscript numbers were generated from synthetic dataset; not updated after real ERA5 execution.
+Table I,ZL,Pearson r,ExtraTrees,0.9145,0.6141,-0.3004,-32.85,MAJOR_DISCREPANCY,Desynchronization: correlation in real data differs from synthetic data generator.
+Table I,ZL,F1-Score,ExtraTrees,0.9333,0.2927,-0.6406,-68.64,MAJOR_DISCREPANCY,Desynchronization: synthetic drought event distribution differed from real ERA5 SPI-3 tail occurrences.
+Table I,ZL,Brier Score,ExtraTrees,0.0684,0.1859,0.1175,171.78,MAJOR_DISCREPANCY,Desynchronization: Platt-calibrated probability Brier score evaluated on real data.
+Table II,MG,In-Basin Native MAE,RandomForest,0.3559,0.5743,0.2184,61.37,MAJOR_DISCREPANCY,Manuscript printed synthetic RF MAE (0.29-0.35); real ERA5 RF in-basin MAE is higher.
+Table II,MG,Zero-Shot Transfer MAE,RandomForest_Transfer,0.4026,0.6698,0.2672,66.37,MAJOR_DISCREPANCY,Manuscript printed synthetic transfer MAE; real ERA5 zero-shot cross-basin transfer recomputed.
+Table II,MG,Degradation Pct,RandomForest,13.12,16.63,3.51,26.75,MAJOR_DISCREPANCY,Recalculated relative error increase under Leave-One-Basin-Out transfer on real data.
+Table II,HA,In-Basin Native MAE,RandomForest,0.2982,0.5697,0.2715,91.05,MAJOR_DISCREPANCY,Manuscript printed synthetic RF MAE (0.29-0.35); real ERA5 RF in-basin MAE is higher.
+Table II,HA,Zero-Shot Transfer MAE,RandomForest_Transfer,0.3494,0.605,0.2556,73.15,MAJOR_DISCREPANCY,Manuscript printed synthetic transfer MAE; real ERA5 zero-shot cross-basin transfer recomputed.
+Table II,HA,Degradation Pct,RandomForest,17.17,6.2,-10.97,-63.89,MAJOR_DISCREPANCY,Recalculated relative error increase under Leave-One-Basin-Out transfer on real data.
+Table II,SH,In-Basin Native MAE,RandomForest,0.3421,0.5195,0.1774,51.86,MAJOR_DISCREPANCY,Manuscript printed synthetic RF MAE (0.29-0.35); real ERA5 RF in-basin MAE is higher.
+Table II,SH,Zero-Shot Transfer MAE,RandomForest_Transfer,0.3988,0.6195,0.2207,55.34,MAJOR_DISCREPANCY,Manuscript printed synthetic transfer MAE; real ERA5 zero-shot cross-basin transfer recomputed.
+Table II,SH,Degradation Pct,RandomForest,16.57,19.25,2.68,16.17,MAJOR_DISCREPANCY,Recalculated relative error increase under Leave-One-Basin-Out transfer on real data.
+Table II,CG,In-Basin Native MAE,RandomForest,0.3173,1.3919,1.0746,338.67,MAJOR_DISCREPANCY,Manuscript printed synthetic RF MAE (0.29-0.35); real ERA5 RF in-basin MAE is higher.
+Table II,CG,Zero-Shot Transfer MAE,RandomForest_Transfer,0.3377,1.2024,0.8647,256.06,MAJOR_DISCREPANCY,Manuscript printed synthetic transfer MAE; real ERA5 zero-shot cross-basin transfer recomputed.
+Table II,CG,Degradation Pct,RandomForest,6.43,-13.61,-20.04,-311.66,MAJOR_DISCREPANCY,Recalculated relative error increase under Leave-One-Basin-Out transfer on real data.
+Table II,ZL,In-Basin Native MAE,RandomForest,0.3188,0.6024,0.2836,88.96,MAJOR_DISCREPANCY,Manuscript printed synthetic RF MAE (0.29-0.35); real ERA5 RF in-basin MAE is higher.
+Table II,ZL,Zero-Shot Transfer MAE,RandomForest_Transfer,0.3451,0.69,0.3449,99.94,MAJOR_DISCREPANCY,Manuscript printed synthetic transfer MAE; real ERA5 zero-shot cross-basin transfer recomputed.
+Table II,ZL,Degradation Pct,RandomForest,8.25,14.54,6.29,76.24,MAJOR_DISCREPANCY,Recalculated relative error increase under Leave-One-Basin-Out transfer on real data.
+Table II,NB,In-Basin Native MAE,RandomForest,0.3014,0.847,0.5456,181.02,MAJOR_DISCREPANCY,Manuscript printed synthetic RF MAE (0.29-0.35); real ERA5 RF in-basin MAE is higher.
+Table II,NB,Zero-Shot Transfer MAE,RandomForest_Transfer,0.3312,1.103,0.7718,233.03,MAJOR_DISCREPANCY,Manuscript printed synthetic transfer MAE; real ERA5 zero-shot cross-basin transfer recomputed.
+Table II,NB,Degradation Pct,RandomForest,9.89,30.22,20.33,205.56,MAJOR_DISCREPANCY,Recalculated relative error increase under Leave-One-Basin-Out transfer on real data.
+Table III,CG,Few-Shot MAE (5%),RandomForest_Transfer,0.3377,1.2226,0.8849,262.04,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,CG,Few-Shot MAE (10%),RandomForest_Transfer,0.3328,1.2381,0.9053,272.03,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,CG,Few-Shot MAE (25%),RandomForest_Transfer,0.3255,1.178,0.8525,261.9,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,HA,Few-Shot MAE (5%),RandomForest_Transfer,0.3434,0.5993,0.2559,74.52,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,HA,Few-Shot MAE (10%),RandomForest_Transfer,0.3496,0.6004,0.2508,71.74,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,HA,Few-Shot MAE (25%),RandomForest_Transfer,0.3243,0.5969,0.2726,84.06,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,MG,Few-Shot MAE (5%),RandomForest_Transfer,0.3955,0.6673,0.2718,68.72,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,MG,Few-Shot MAE (10%),RandomForest_Transfer,0.385,0.6777,0.2927,76.03,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,MG,Few-Shot MAE (25%),RandomForest_Transfer,0.3769,0.6706,0.2937,77.93,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,NB,Few-Shot MAE (5%),RandomForest_Transfer,0.3285,1.0806,0.7521,228.95,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,NB,Few-Shot MAE (10%),RandomForest_Transfer,0.321,1.0796,0.7586,236.32,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,NB,Few-Shot MAE (25%),RandomForest_Transfer,0.3145,1.0529,0.7384,234.79,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,SH,Few-Shot MAE (5%),RandomForest_Transfer,0.3892,0.633,0.2438,62.64,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,SH,Few-Shot MAE (10%),RandomForest_Transfer,0.3765,0.6178,0.2413,64.09,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,SH,Few-Shot MAE (25%),RandomForest_Transfer,0.3612,0.61,0.2488,68.88,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,ZL,Few-Shot MAE (5%),RandomForest_Transfer,0.341,0.6985,0.3575,104.84,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,ZL,Few-Shot MAE (10%),RandomForest_Transfer,0.3345,0.6784,0.3439,102.81,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table III,ZL,Few-Shot MAE (25%),RandomForest_Transfer,0.328,0.6677,0.3397,103.57,MAJOR_DISCREPANCY,Original code shuffled samples randomly; revised pipeline uses strict chronological block budgeting.
+Table V,MG,Model MAE,Ridge,0.3559,0.5618,0.2059,57.85,MAJOR_DISCREPANCY,Manuscript reported synthetic numbers; real ERA5 Ridge error recomputed.
+Table V,MG,Persistence MAE,Persistence,0.4606,0.7085,0.2479,53.82,MAJOR_DISCREPANCY,Manuscript reported synthetic persistence error.
+Table V,MG,t-statistic,Ridge vs Persistence,-3.457,-3.237,0.22,-6.36,MAJOR_DISCREPANCY,Recomputed paired Student's t-test statistic on real 2015-2024 test residuals.
+Table V,MG,p-value (t-test),Ridge vs Persistence,0.000771,0.001586,0.0008,105.71,MAJOR_DISCREPANCY,Exact p-value recalculated from real data distribution.
+Table V,MG,Statistical Significance,Ridge vs Persistence,Yes (p < 0.001),Model Significantly Better (p < 0.01),N/A,N/A,MAJOR_DISCREPANCY,Corrected classification bug: eliminated hardcoded threshold logic; honestly reporting significance status.
+Table V,NB,Model MAE,Ridge,0.321,0.778,0.457,142.37,MAJOR_DISCREPANCY,Manuscript reported synthetic numbers; real ERA5 Ridge error recomputed.
+Table V,NB,Persistence MAE,Persistence,0.3983,0.9397,0.5414,135.93,MAJOR_DISCREPANCY,Manuscript reported synthetic persistence error.
+Table V,NB,t-statistic,Ridge vs Persistence,-3.251,-2.296,0.955,-29.38,MAJOR_DISCREPANCY,Recomputed paired Student's t-test statistic on real 2015-2024 test residuals.
+Table V,NB,p-value (t-test),Ridge vs Persistence,0.00152,0.02351,0.022,1446.71,MAJOR_DISCREPANCY,Exact p-value recalculated from real data distribution.
+Table V,NB,Statistical Significance,Ridge vs Persistence,Yes (p < 0.01),Model Significantly Better (p < 0.05),N/A,N/A,MAJOR_DISCREPANCY,Corrected classification bug: eliminated hardcoded threshold logic; honestly reporting significance status.
+Table V,HA,Model MAE,Ridge,0.2982,0.5953,0.2971,99.63,MAJOR_DISCREPANCY,Manuscript reported synthetic numbers; real ERA5 Ridge error recomputed.
+Table V,HA,Persistence MAE,Persistence,0.3657,0.6391,0.2734,74.76,MAJOR_DISCREPANCY,Manuscript reported synthetic persistence error.
+Table V,HA,t-statistic,Ridge vs Persistence,-2.616,-0.983,1.633,-62.42,MAJOR_DISCREPANCY,Recomputed paired Student's t-test statistic on real 2015-2024 test residuals.
+Table V,HA,p-value (t-test),Ridge vs Persistence,0.0101,0.3277,0.3176,3144.55,MAJOR_DISCREPANCY,Exact p-value recalculated from real data distribution.
+Table V,HA,Statistical Significance,Ridge vs Persistence,Yes (p < 0.05),Not Statistically Significant (p = 0.328),N/A,N/A,MAJOR_DISCREPANCY,Corrected classification bug: eliminated hardcoded threshold logic; honestly reporting significance status.
+Table V,SH,Model MAE,Ridge,0.2839,0.5297,0.2458,86.58,MAJOR_DISCREPANCY,Manuscript reported synthetic numbers; real ERA5 Ridge error recomputed.
+Table V,SH,Persistence MAE,Persistence,0.3379,0.6844,0.3465,102.55,MAJOR_DISCREPANCY,Manuscript reported synthetic persistence error.
+Table V,SH,t-statistic,Ridge vs Persistence,-2.391,-3.257,-0.866,36.22,MAJOR_DISCREPANCY,Recomputed paired Student's t-test statistic on real 2015-2024 test residuals.
+Table V,SH,p-value (t-test),Ridge vs Persistence,0.0185,0.001489,-0.017,-91.95,MAJOR_DISCREPANCY,Exact p-value recalculated from real data distribution.
+Table V,SH,Statistical Significance,Ridge vs Persistence,Yes (p < 0.05),Model Significantly Better (p < 0.01),N/A,N/A,MAJOR_DISCREPANCY,Corrected classification bug: eliminated hardcoded threshold logic; honestly reporting significance status.
+Table V,CG,Model MAE,Ridge,0.3173,0.7015,0.3842,121.08,MAJOR_DISCREPANCY,Manuscript reported synthetic numbers; real ERA5 Ridge error recomputed.
+Table V,CG,Persistence MAE,Persistence,0.3653,0.568,0.2027,55.49,MAJOR_DISCREPANCY,Manuscript reported synthetic persistence error.
+Table V,CG,t-statistic,Ridge vs Persistence,-2.205,2.854,5.059,-229.43,MAJOR_DISCREPANCY,Recomputed paired Student's t-test statistic on real 2015-2024 test residuals.
+Table V,CG,p-value (t-test),Ridge vs Persistence,0.0295,0.005131,-0.0244,-82.61,MAJOR_DISCREPANCY,Exact p-value recalculated from real data distribution.
+Table V,CG,Statistical Significance,Ridge vs Persistence,Yes (p < 0.05),Persistence Better (p = 5.131e-03),N/A,N/A,MAJOR_DISCREPANCY,Corrected classification bug: eliminated hardcoded threshold logic; honestly reporting significance status.
+Table V,ZL,Model MAE,Ridge,0.4506,0.6714,0.2208,49.0,MAJOR_DISCREPANCY,Manuscript reported synthetic numbers; real ERA5 Ridge error recomputed.
+Table V,ZL,Persistence MAE,Persistence,0.5173,0.7399,0.2226,43.03,MAJOR_DISCREPANCY,Manuscript reported synthetic persistence error.
+Table V,ZL,t-statistic,Ridge vs Persistence,-1.97,-1.601,0.369,-18.73,MAJOR_DISCREPANCY,Recomputed paired Student's t-test statistic on real 2015-2024 test residuals.
+Table V,ZL,p-value (t-test),Ridge vs Persistence,0.0512,0.1123,0.0611,119.34,MAJOR_DISCREPANCY,Exact p-value recalculated from real data distribution.
+Table V,ZL,Statistical Significance,Ridge vs Persistence,Yes (p < 0.05),Not Statistically Significant (p = 0.112),N/A,N/A,MAJOR_DISCREPANCY,Corrected classification bug: eliminated hardcoded threshold logic; honestly reporting significance status.

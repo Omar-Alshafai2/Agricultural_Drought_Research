@@ -1,104 +1,128 @@
+"""
+Generate IEEE JSTARS submission cover letter PDF (paper/cover_letter.pdf)
+matching paper/cover_letter.md and the verified REVISED_MANUSCRIPT.pdf results.
+"""
 from fpdf import FPDF
-from pathlib import Path
+
+
+def clean(s):
+    return (
+        s.replace("\u2014", "--")
+        .replace("\u2013", "-")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2264", "<=")
+        .replace("\u00b0", " deg ")
+    )
+
 
 class CoverLetterPDF(FPDF):
     def header(self):
-        self.set_font("Helvetica", "B", 10)
-        self.set_text_color(26, 54, 93)
-        self.cell(0, 6, "IEEE Transactions on Geoscience and Remote Sensing (TGRS) -- Cover Letter", border="B", align="R")
-        self.ln(10)
+        pass
 
     def footer(self):
         self.set_y(-12)
-        self.set_font("Helvetica", "", 8)
-        self.set_text_color(128, 128, 128)
-        self.cell(0, 6, "Omar Abdelfattah Rashad Ismail Alshafai | omar0alshafai@gmail.com | ORCID: 0009-0008-1905-7628", align="C")
+        self.set_font("Helvetica", "I", 8)
+        self.set_text_color(120, 120, 120)
+        self.cell(0, 8, f"Cover Letter -- IEEE JSTARS Submission | Page {self.page_no()}", align="C")
 
-def generate():
-    pdf = CoverLetterPDF(orientation="P", unit="mm", format="A4")
-    pdf.set_margins(20, 20, 20)
+
+def main():
+    pdf = CoverLetterPDF(format="A4")
+    pdf.set_auto_page_break(True, margin=15)
     pdf.add_page()
-    pdf.set_auto_page_break(auto=True, margin=15)
 
-    # Date
-    pdf.set_font("Helvetica", "B", 10)
-    pdf.set_text_color(50, 50, 50)
-    pdf.cell(0, 5, "Date: October 27, 2026", ln=True)
-    pdf.ln(3)
-
-    # Recipient
-    pdf.set_font("Helvetica", "B", 10)
-    pdf.cell(0, 5, "To: Editor-in-Chief and Editorial Board", ln=True)
-    pdf.set_font("Helvetica", "I", 10)
-    pdf.cell(0, 5, "IEEE Transactions on Geoscience and Remote Sensing (TGRS)", ln=True)
-    pdf.ln(4)
-
-    # Subject
-    pdf.set_font("Helvetica", "B", 10)
-    pdf.set_text_color(26, 54, 93)
-    pdf.multi_cell(0, 5, 'Subject: Submission of Research Manuscript: "Reliable Early Prediction of Agricultural Drought Under Geographic Shift: A Continental Low-Resource Benchmark for Data-Sparse African Basins"')
-    pdf.ln(4)
-
-    # Body
+    # Header block
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.set_text_color(0, 51, 102)
+    pdf.cell(0, 7, "Omar Abdelfattah Rashad Ismail Alshafai", ln=True)
     pdf.set_font("Helvetica", "", 9.5)
-    pdf.set_text_color(30, 30, 30)
-
-    pdf.multi_cell(0, 4.8, 
-        "Dear Editor-in-Chief and Editorial Board Members,\n\n"
-        'I am pleased to submit our original research manuscript entitled "Reliable Early Prediction of Agricultural Drought Under Geographic Shift: A Continental Low-Resource Benchmark for Data-Sparse African Basins" for consideration as a regular research article in IEEE Transactions on Geoscience and Remote Sensing (TGRS).'
-    )
+    pdf.set_text_color(60, 60, 60)
+    pdf.cell(0, 5, "Independent Researcher | Cairo, Egypt | E-mail: omar0alshafai@gmail.com | ORCID: 0009-0008-1905-7628", ln=True)
     pdf.ln(3)
+    pdf.set_draw_color(0, 51, 102)
+    pdf.set_line_width(0.6)
+    pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+    pdf.ln(5)
 
-    pdf.set_font("Helvetica", "B", 9.5)
-    pdf.cell(0, 5, "Background and Scientific Novelty:", ln=True)
-    pdf.set_font("Helvetica", "", 9.2)
-    pdf.multi_cell(0, 4.6, 
-        "Agricultural drought poses an existential threat to food security and agropastoral livelihoods across Africa. While the remote sensing and machine learning communities have produced numerous models for drought forecasting, the overwhelming majority of published studies evaluate predictive performance using random or chronological cross-validation within the same geographic catchment. Consequently, existing models remain critically uncharacterized under severe geographic distribution shift--a mandatory operational reality across sub-Saharan Africa, where dense in-situ station networks are severely lacking."
-    )
-    pdf.ln(3)
-
-    pdf.set_font("Helvetica", "B", 9.5)
-    pdf.cell(0, 5, "Key Contributions of This Work:", ln=True)
-    pdf.set_font("Helvetica", "", 9)
-    contributions = [
-        ("1. Continental Benchmark Across 6 Basins: ", "Reproducible 44-year (1981-2024) multi-sensor Earth Observation benchmark combining CHIRPS v2.0 satellite precipitation and ERA5-Land reanalysis across six major agricultural basins (Nile, Sahel, Zambezi-Limpopo, Maghreb, Congo, and Horn of Africa)."),
-        ("2. The Event Detection Paradox: ", "Demonstration that high continuous Pearson correlation (r > 0.85) frequently masks complete operational failure in drought event identification (F1 collapsing to 0.0 under uncalibrated spatial transfer)."),
-        ("3. Low-Resource Few-Shot Adaptation: ", "Allocating a modest target-basin calibration budget of just 25% (N ~ 98 monthly observations) recovers over 50% of the lost spatial transfer skill without requiring GPU clusters."),
-        ("4. Distribution-Free Uncertainty Quantification: ", "Integration of Split Conformal Prediction, guaranteeing valid non-parametric 90% prediction intervals with 96.5% empirical test coverage under strict Leave-One-Basin-Out (LORO) holdouts."),
-        ("5. Cost-Loss Economic Evaluation: ", "Application of decision-theoretic cost-loss modeling proving maximum relative economic value (V = 1.0) for risk-averse early action, bridging remote sensing science and humanitarian disaster management.")
-    ]
-    for title, desc in contributions:
-        pdf.set_font("Helvetica", "B", 9)
-        pdf.cell(pdf.get_string_width(title) + 1, 4.4, title)
-        pdf.set_font("Helvetica", "", 9)
-        pdf.multi_cell(0, 4.4, desc)
-        pdf.ln(1)
-
+    pdf.set_text_color(0, 0, 0)
+    pdf.set_font("Helvetica", "", 10)
+    pdf.cell(0, 5.5, "November 2026", ln=True)
     pdf.ln(2)
-    pdf.set_font("Helvetica", "B", 9.5)
-    pdf.cell(0, 5, "Declarations and Policy Compliance:", ln=True)
-    pdf.set_font("Helvetica", "", 9)
-    pdf.multi_cell(0, 4.5,
-        "- Originality: This manuscript represents original, unpublished research and is not under consideration elsewhere.\n"
-        "- Preprint Disclosure: In accordance with IEEE Author Posting Policy (PSPB 8.1.9), an earlier version has been deposited on the Earth and Space Science Open Archive (ESS Open Archive / ESSOAr).\n"
-        "- Ethics and Open Science: No conflicts of interest exist. All code, data pipelines, and benchmark models are open-sourced under an MIT license for complete community reproducibility."
-    )
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(0, 5.5, "To: Editor-in-Chief and Editorial Board", ln=True)
+    pdf.set_font("Helvetica", "", 10)
+    pdf.cell(0, 5.5, "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)", ln=True)
     pdf.ln(4)
 
-    pdf.multi_cell(0, 4.6, 
-        "Thank you very much for your time, consideration, and coordination of the peer-review process."
+    pdf.set_font("Helvetica", "B", 10.5)
+    pdf.multi_cell(
+        0,
+        5.5,
+        "Subject: Submission of Original Research Manuscript -- \"Reliable Seasonal Prediction of Agricultural "
+        "Drought Precursors Under Geographic Shift: A Multi-Location Benchmark Across Six African Basins\"",
     )
     pdf.ln(3)
 
-    pdf.set_font("Helvetica", "B", 9.5)
-    pdf.cell(0, 4.5, "Omar Abdelfattah Rashad Ismail Alshafai", ln=True)
-    pdf.set_font("Helvetica", "", 8.8)
-    pdf.cell(0, 4.2, "Independent Researcher, Egypt", ln=True)
-    pdf.cell(0, 4.2, "Email: omar0alshafai@gmail.com  |  ORCID: 0009-0008-1905-7628", ln=True)
+    pdf.set_font("Helvetica", "", 10)
+    paragraphs = [
+        "Dear Editor-in-Chief,",
+        (
+            "I am pleased to submit the original research manuscript referenced above for consideration in "
+            "IEEE JSTARS. While machine learning (ML) architectures routinely report strong in-domain correlation "
+            "for drought prediction, operational deployments to data-sparse African zones face geographic "
+            "distribution shift, tail-shrinkage paradoxes under thresholded warning rules, and uncalibrated "
+            "decision probabilities. This work establishes a strictly leak-free, CPU-reproducible benchmark across "
+            "44 years (1981-2024) of Copernicus ECMWF ERA5 reanalysis (accessed via the Open-Meteo Historical "
+            "Weather Archive API under CC BY 4.0) at six representative agricultural coordinates spanning contrasting "
+            "African hydroclimatic regimes (Congo, Horn of Africa, Maghreb, Nile, Sahel, and Zambezi-Limpopo)."
+        ),
+    ]
+    for p in paragraphs:
+        pdf.multi_cell(0, 5.2, clean(p))
+        pdf.ln(2.5)
 
-    out_path = Path(r"c:\Users\omar\OneDrive\Desktop\Agricultural_Drought_Research\paper\cover_letter.pdf")
-    pdf.output(str(out_path))
-    print(f"Cover letter PDF successfully generated at: {out_path}")
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(0, 6, "Key Scientific Findings and Reproducibility Highlights:", ln=True)
+    pdf.set_font("Helvetica", "", 9.5)
+    bullets = [
+        "1. Transparent Single-Coordinate Scope: Ten architectures (Climatology, Persistence, Ridge, Lasso, ElasticNet, SVR-RBF, Random Forest, ExtraTrees, GBDT, and Calibrated Stacking) are benchmarked across 16 causal predictors strictly observed at forecast origin t0 over an aligned held-out test era (Jan 2015-Jun 2024, N = 114 months/site), running under <350 MB RAM and <5 min on standard CPU hardware.",
+        "2. Quantified Geographic Domain Shift: Under strict Leave-One-Basin-Out (LORO) transfer with controlled Ridge (alpha=10.0), zero-shot Lead-1 MAE rises by +0.72% (Horn) to +28.56% (Nile) and +57.75% (equatorial Congo).",
+        "3. Regime-Dependent Few-Shot Recovery & Horizon Decay: Contiguous 25% pre-2015 local calibration (N = 99 months) recovers 48.1% (Zambezi), 31.0% (Maghreb), 20.9% (Horn), and 10.4% (Sahel) of lost Ridge skill, whereas Nile (+0.4%) and Congo (-7.4%) resist small-budget linear adaptation. Lead-1 correlation decays by Lead 6 (r <= 0.34).",
+        "4. Tail Shrinkage & Bartlett-Adjusted Hypothesis Tests: Continuous ML reduces MAE over persistence across five non-equatorial sites yet lowers hard-thresholded F1 (0.30-0.43 vs. 0.44-0.60 in four dryland sites). With Bonferroni adjustment (alpha* = 0.00833) on Bartlett-adjusted p-values, Ridge is significantly better in Maghreb (p_adj = 0.0016) and Sahel (p_adj = 0.0063), nominal in Nile (p_adj = 0.0235), non-significant in Zambezi/Horn, while persistence outperforms ML in humid Congo (p_adj = 0.0424).",
+        "5. Empirical Conformal Bounds & Leak-Free Economic Utility: Split Conformal Prediction yields 93.0% empirical test coverage (106/114 months; 90% nominal target) on Horn of Africa, and strictly out-of-sample Platt-calibrated Ridge probabilities achieve positive Richardson-Thompson economic value over C/L in [0.05, 0.40] (peak V = 0.5257 near the 14.0% base rate), whereas uncalibrated sigmoid probabilities drop negative (V = -0.1094 at C/L = 0.20).",
+    ]
+    for b in bullets:
+        pdf.multi_cell(0, 4.9, clean(b))
+        pdf.ln(1.5)
+
+    pdf.ln(1)
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(0, 6, "Submission Declarations, Preprint Disclosure & Open Science:", ln=True)
+    pdf.set_font("Helvetica", "", 9.5)
+    decls = (
+        "An earlier preliminary draft was posted on ESS Open Archive (DOI: 10.22541/essoar.15011075/v1); "
+        "this manuscript supersedes that draft with corrected data provenance, leak-free calibration pipelines, "
+        "and reconciled statistics. It is not under simultaneous consideration elsewhere. The author declares no "
+        "conflicts of interest. Copernicus C3S ERA5 / Open-Meteo (CC BY 4.0) attributions and an IEEE PSPB Generative "
+        "AI disclosure appear in Section X. Full MIT-licensed scripts and benchmark CSVs are archived at "
+        "https://github.com/Omar-Alshafai2/Agricultural_Drought_Research."
+    )
+    pdf.multi_cell(0, 4.9, clean(decls))
+    pdf.ln(4)
+
+    pdf.set_font("Helvetica", "", 10)
+    pdf.cell(0, 5.5, "Sincerely,", ln=True)
+    pdf.ln(3)
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(0, 5.5, "Omar Abdelfattah Rashad Ismail Alshafai", ln=True)
+    pdf.set_font("Helvetica", "", 9.5)
+    pdf.cell(0, 5, "Independent Researcher, Cairo, Egypt | omar0alshafai@gmail.com", ln=True)
+
+    pdf.output("paper/cover_letter.pdf")
+    print("Generated paper/cover_letter.pdf successfully.")
+
 
 if __name__ == "__main__":
-    generate()
+    main()

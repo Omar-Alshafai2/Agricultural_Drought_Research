@@ -1,0 +1,7 @@
+basin_id,evaluated_model,model_mean_mae,persistence_mean_mae,mae_reduction,ci_95_lower,ci_95_upper,t_statistic,p_value_ttest,p_value_wilcoxon,rho1_raw,autocorr_lag1,n_effective,t_stat_adj,p_value_autocorr_adj,bh_fdr_q,bonferroni_significant,statistical_significance
+CG,Ridge,0.7015,0.568,-0.1335,-0.2596,-0.0073,2.854,5.131e-03,5.714e-03,0.309,0.309,60.2,2.074,4.243e-02,6.364e-02,False,Persistence Better (nominal p_adj < 0.05)
+HA,Ridge,0.5953,0.6391,0.0438,-0.0465,0.134,-0.983,3.277e-01,4.700e-01,0.033,0.033,106.7,-0.951,3.437e-01,3.437e-01,False,Not Statistically Significant
+MG,Ridge,0.5618,0.7085,0.1466,0.0578,0.2354,-3.237,1.586e-03,5.813e-03,-0.083,0.0,114.0,-3.237,1.586e-03,9.519e-03,True,Model Better (Bonf/FDR sig.)
+NB,Ridge,0.778,0.9397,0.1617,0.0237,0.2997,-2.296,2.351e-02,5.799e-02,-0.005,0.0,114.0,-2.296,2.351e-02,4.701e-02,False,Model Better (nominal p_adj < 0.05)
+SH,Ridge,0.5297,0.6844,0.1547,0.0465,0.2629,-3.257,1.489e-03,3.352e-03,0.149,0.149,84.4,-2.802,6.318e-03,1.896e-02,True,Model Better (Bonf/FDR sig.)
+ZL,Ridge,0.6714,0.7399,0.0685,-0.0154,0.1524,-1.601,1.123e-01,1.707e-01,-0.215,0.0,114.0,-1.601,1.123e-01,1.347e-01,False,Not Statistically Significant

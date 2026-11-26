@@ -1,28 +1,7 @@
-# Section 6: Boundary Conditions, Limitations, and Negative Results
+# Study Limitations
 
-A scientifically defensible benchmark must candidly document its operating boundaries and negative findings rather than only reporting cherry-picked success metrics.
-
----
-
-## 6.1 Meteorological Deficit vs. Real-World Agricultural Water Stress
-
-1. **Proxy Disconnect**: The 3-month Standardized Precipitation Index ($\text{SPI-3}$) quantifies atmospheric moisture anomalies. While critical for rainfed agronomy, it does not directly capture:
-   - **Evaporative Demand**: Temperature extremes, vapor pressure deficit (VPD), and wind run (as modeled in SPEI).
-   - **Soil Hydrology**: Infiltration dynamics, soil moisture holding capacity, and rooting zone depletion.
-   - **Agronomic Factors**: Crop phenology, planting dates, irrigation buffering, and cultivar drought resilience.
-2. **Mitigation / Next Step**: Secondary validation against satellite surface soil moisture (NASA SMAP) or vegetation condition indices (MODIS VCI/VHI) is required before asserting that early warnings translate directly into harvest loss predictions.
-
----
-
-## 6.2 The Regional Transferability Penalty in Distinct Monsoon Regimes
-
-Our empirical findings demonstrate a clear **negative result**:
-- While linear regularized models transferred reasonably well between bimodal East Africa and subtropical Southern Africa ($\Delta \text{MAE} \le +2.2\%$), transfer into the Sahelian unimodal monsoon zone suffered severe degradation ($\Delta \text{MAE} = +9.59\%$).
-- Furthermore, under severe spatial shift, standard probability thresholding without local recalibration yielded an **F1-Score of 0.0** on extreme Sahelian drought events during the test era, revealing that high continuous correlation ($r$) can mask a complete operational failure to detect localized threshold crossings.
-
----
-
-## 6.3 Low-Resource Hardware & Data Scope
-
-1. **Spatial Aggregation Level**: To ensure full reproducibility on constrained hardware ($2\text{ GB RAM}$, entry-level dual-core CPU), regional rainfall was aggregated across representative agro-climatic zones rather than processed as full $0.05^\circ$ gridded continental rasters in local memory.
-2. **Tabular Simplification**: While monthly tabular features run in milliseconds and consume $< 15\text{ MB RAM}$, they omit fine-grained sub-monthly flash drought dynamics (e.g., 10-day pentad dry spells during critical flowering phases).
+1. **Single-Coordinate Sampling:** Each basin is represented by one ERA5 grid coordinate without multi-pixel basin polygon aggregation; results do not represent catchment-wide spatial averages.
+2. **Meteorological Precursor Scope:** `SPI-3` and `SMDA-3` quantify atmospheric moisture deficits rather than direct root-zone soil moisture or crop yield. The simplified temperature-only PET surrogate (`den = 15.0`) omits wind speed, vapor pressure deficit, and net radiation used in FAO-56 Penman–Monteith.
+3. **ERA5 Reanalysis Uncertainty:** Point reanalysis precipitation over convective tropical Africa carries systematic uncertainties relative to dense in-situ gauge networks.
+4. **Conformal Exchangeability Under Climate Drift:** Temporal warming/drying trends perturb exchangeability between 1982–2014 calibration and 2015–2024 evaluation (notably in humid Congo); thus, `93.0%` Horn of Africa coverage is empirical validation rather than a distribution-free forward guarantee.
+5. **Model Class Scope:** Heavy deep sequence architectures (LSTMs, Transformers) were omitted to adhere strictly to the `<350 MB` RAM, `<5 min` single-CPU reproducibility budget.

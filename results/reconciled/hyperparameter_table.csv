@@ -1,0 +1,11 @@
+architecture,key_hyperparameters,notes
+Climatology,N/A,Predicts SPI-3=0.0 (long-run mean); event freq = training mean
+Persistence (AR1),N/A,y_hat(t+L) = SPI-3(t); no learned parameters
+Ridge Regression,alpha=10.0,L2 penalty; StandardScaler; solver=auto
+Lasso Regression,alpha=0.01,L1 sparsity; StandardScaler; max_iter=2000
+ElasticNet,"alpha=0.01, l1_ratio=0.5",L1+L2; StandardScaler; max_iter=2000
+SVR (RBF),"C=1.0, epsilon=0.1, gamma=scale",Radial Basis Function kernel; StandardScaler
+Random Forest,"n_est=60, max_depth=7, min_samples_leaf=4",Constrained; random_state=42; n_jobs=1
+ExtraTrees,"n_est=60, max_depth=7, min_samples_leaf=4",Extra randomness; random_state=42; n_jobs=1
+Gradient Boosting,"n_est=60, lr=0.08, max_depth=4",GBDT; random_state=42
+Stacking Ensemble,"meta: Ridge alpha=1.0, positive=True; Platt LogisticRegression",5-fold chronological OOF base; Platt scaling
