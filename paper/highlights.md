@@ -1,4 +1,4 @@
-# Research Highlights (IEEE JSTARS)
+# Research Highlights (Earth Science Informatics — Springer Nature)
 
 - 44-year (1981-2024) reproducible drought benchmark across 6 African basin coordinates.
 - Zero-shot LORO Ridge transfer increases Lead-1 MAE by +0.7% to +28.6% (+57.8% in Congo).

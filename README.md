@@ -5,7 +5,7 @@
 
 **Author:** Omar Abdelfattah Rashad Ismail Alshafai (Independent Researcher, Cairo, Egypt)  
 **ORCID:** `0009-0008-1905-7628` | **Preprint (v1):** ESS Open Archive (`10.22541/essoar.15011075/v1`)  
-**Target Journal:** *IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)*  
+**Target Journal:** *Earth Science Informatics* (Springer Nature) — Q1, IF ~4.2, Subscription Track ($0 APC)  
 **Repository:** https://github.com/Omar-Alshafai2/Agricultural_Drought_Research
 
 ---
@@ -55,13 +55,14 @@ The benchmark evaluates **10 forecasting architectures** (Climatology, Persisten
 ├── results/
 │   ├── reconciled/                    # All verified benchmark CSVs & statistical tables
 │   └── figures/                       # ieee_fig1..ieee_fig8.png publication figures
-├── paper/                             # LaTeX, BibTeX, Markdown, HTML, cover letter, highlights
+├── paper/                             # Springer LaTeX (springer_manuscript.tex), cover letter, highlights
 ├── compute_tables.py                  # Table reconciliation & hyperparameter summary
 ├── generate_reconciled_figures.py     # Generates ieee_fig1..ieee_fig8.png from CSVs
-├── generate_revised_pdf.py            # Builds REVISED_MANUSCRIPT.pdf
-├── generate_revised_docx.py           # Builds REVISED_MANUSCRIPT.docx
-├── generate_cover_letter_pdf.py       # Builds paper/cover_letter.pdf (IEEE JSTARS)
+├── generate_revised_pdf.py            # Builds REVISED_MANUSCRIPT.pdf (Earth Science Informatics)
+├── generate_revised_docx.py           # Builds REVISED_MANUSCRIPT.docx (Earth Science Informatics)
+├── generate_cover_letter_pdf.py       # Builds paper/cover_letter.pdf (Earth Science Informatics)
 ├── generate_pdf.py                    # Syncs paper/research_paper.pdf with REVISED_MANUSCRIPT.pdf
+├── SPRINGER_SUBMISSION_CHECKLIST.md   # Springer Nature portal & declarations checklist
 ├── references.bib                     # 28 verified BibTeX citations
 └── src/                               # Archived initial exploratory scripts (superseded)
 ```

@@ -1,6 +1,6 @@
 # Benchmark Methodology Summary
 
-See `paper/ieee_manuscript.tex` (Sections II–IV) and `REVISED_SOURCE_CODE/` for exact implementation details.
+See `paper/springer_manuscript.tex` (Sections 2–4) and `REVISED_SOURCE_CODE/` for exact implementation details.
 
 1. **Locations & Data Source:** Six single-coordinate ERA5 grid cells (NB, SH, ZL, MG, CG, HA) extracted for 1981–2024 (`528` months/site, `3,168` total monthly rows) from Copernicus ECMWF ERA5 via Open-Meteo (`archive-api.open-meteo.com/v1/archive`, CC BY 4.0).
 2. **Drought Indices:**

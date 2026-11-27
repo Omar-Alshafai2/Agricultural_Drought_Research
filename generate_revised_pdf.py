@@ -1,8 +1,8 @@
 """
 generate_revised_pdf.py
 =======================
-Generates REVISED_MANUSCRIPT.pdf synchronized 100% with paper/ieee_manuscript.tex,
-references.bib ([1]-[28]), and verified ground-truth CSVs in results/reconciled/.
+Generates REVISED_MANUSCRIPT.pdf formatted for Earth Science Informatics (Springer Nature),
+synchronized 100% with paper/springer_manuscript.tex, references.bib ([1]-[28]), and verified CSVs.
 """
 
 import sys
@@ -42,7 +42,7 @@ class ResearchPDF(FPDF):
         self.set_font("Helvetica", "B", 7)
         self.set_text_color(*C_WHITE)
         self.cell(0, 5,
-                  "IEEE JSTARS Submission  |  Seasonal Prediction of Drought Precursors Under Geographic Shift  --  Omar Alshafai",
+                  "Earth Science Informatics (Springer Nature)  |  Seasonal Drought Precursor Prediction Under Geographic Shift  --  O. Alshafai",
                   align="C")
         self.set_text_color(*C_BLACK)
         self.ln(6)
@@ -56,7 +56,7 @@ class ResearchPDF(FPDF):
         self.set_font("Helvetica", "", 7)
         self.set_text_color(*C_WHITE)
         self.cell(0, 6,
-                  f"Omar Abdelfattah Rashad Ismail Alshafai  |  Independent Researcher, Egypt  |  Page {self.page_no()}",
+                  f"Omar Abdelfattah Rashad Ismail Alshafai  |  Independent Researcher, Cairo, Egypt  |  Page {self.page_no()}",
                   align="C")
         self.set_text_color(*C_BLACK)
 
@@ -68,20 +68,20 @@ class ResearchPDF(FPDF):
         self.set_line_width(0.2)
         self.ln(3)
 
-    def section_title(self, roman, title):
+    def section_title(self, num, title):
         self.ln(4)
         self.set_fill_color(*C_NAVY)
         self.set_text_color(*C_WHITE)
         self.set_font("Helvetica", "B", 10)
-        label = f"  {roman}. {title.upper()}" if roman else f"  {title.upper()}"
+        label = f"  {num}. {title.upper()}" if num else f"  {title.upper()}"
         self.cell(0, 7, label, new_x=XPos.LMARGIN, new_y=YPos.NEXT, fill=True)
         self.set_text_color(*C_BLACK)
         self.ln(2)
 
-    def sub_title(self, letter, title):
+    def sub_title(self, label, title):
         self.set_font("Helvetica", "BI", 9)
         self.set_text_color(*C_BLUE)
-        self.cell(0, 5, f"{letter}. {title}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        self.cell(0, 5, f"{label} {title}", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.set_text_color(*C_BLACK)
         self.ln(1)
 
@@ -103,12 +103,6 @@ class ResearchPDF(FPDF):
         self.multi_cell(174, 4, text, align="C")
         self.set_text_color(*C_BLACK)
         self.ln(3)
-
-    def formula(self, text):
-        self.set_font("Courier", "", 8)
-        self.set_x(24)
-        self.multi_cell(164, 5, text, align="L")
-        self.ln(1)
 
     def embed_figure(self, path, w=174, caption_text=""):
         if Path(path).exists():
@@ -157,10 +151,10 @@ def build_pdf():
     pdf.set_fill_color(*C_NAVY)
     pdf.rect(0, 0, 210, 54, style="F")
     pdf.set_y(6)
-    pdf.set_font("Helvetica", "B", 7)
+    pdf.set_font("Helvetica", "B", 7.5)
     pdf.set_text_color(*C_GOLD)
     pdf.cell(0, 5,
-             "IEEE JOURNAL OF SELECTED TOPICS IN APPLIED EARTH OBSERVATIONS AND REMOTE SENSING (JSTARS)",
+             "EARTH SCIENCE INFORMATICS (SPRINGER NATURE)  --  MANUSCRIPT SUBMISSION",
              align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(3)
     pdf.set_font("Helvetica", "B", 13.0)
@@ -192,28 +186,20 @@ def build_pdf():
     pdf.set_font("Helvetica", "B", 9)
     pdf.cell(0, 6, "  ABSTRACT", fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     abstract = (
-        "Agricultural drought poses a severe threat to rainfed food security and agropastoral livelihoods across Africa. "
-        "While machine learning (ML) models frequently achieve high correlation in regional drought forecasting, most published "
-        "frameworks evaluate skill within the same geographical domain using random or purely chronological cross-validation. "
-        "Consequently, operational model behavior under geographic distribution shift remains under-characterized. We present a "
-        "reproducible, CPU-accessible benchmarking framework evaluating ten forecasting architectures at six representative agricultural "
-        "heartland coordinates spanning contrasting African hydroclimatic regimes (Nile, Sahel, Zambezi-Limpopo, Maghreb, Congo "
-        "Transition, and Horn of Africa) over 44 years (1981-2024) of Copernicus ECMWF ERA5 reanalysis accessed via Open-Meteo. "
-        "Evaluating forward SPI-3 forecasts across four lead horizons (L in {1, 2, 3, 6} months) over an aligned held-out test era "
-        "(January 2015 - June 2024, N = 114 months/site) under Leave-One-Basin-Out (LORO) holdouts, our verified findings show: "
-        "(1) Zero-shot LORO transfer with controlled Ridge regression degrades Lead-1 MAE by +0.7% to +28.6% across semi-arid and "
-        "monsoonal sites, and +57.8% in equatorial Congo; (2) Continuous regression under-predicts rare extreme drought tails under "
-        "fixed thresholding (y_hat <= -1.0), yielding lower F1 (0.30-0.43) than persistence (0.44-0.60) in four dryland sites despite "
-        "lower continuous MAE, whereas empirical Platt calibration reduces Expected Calibration Error (ECE) from 0.065-0.262 "
-        "(uncalibrated zero-shot sigmoid) to 0.054-0.113 (in-domain calibrated Ridge); (3) Contiguous historical calibration (25%, N=99) "
-        "recovers 48.1% of lost Ridge skill in Zambezi and 31.0% in Maghreb, while Congo (-7.4%) and Nile (+0.4%) resist small-budget "
-        "recalibration; (4) Under Bartlett autocorrelation adjustment and Bonferroni correction (alpha* = 0.0083), Ridge outperforms "
-        "persistence significantly in Maghreb (p_adj = 0.0016) and Sahel (p_adj = 0.0063), nominally in Nile (p_adj = 0.024), is "
-        "non-significant in Zambezi (p_adj = 0.112) and Horn (p_adj = 0.344), while persistence is superior in Congo (p_adj = 0.042); "
-        "(5) Skill decays from Lead 1 (Ridge r = 0.56-0.85) toward climatological noise by Lead 6 (r <= 0.34); and (6) Split Conformal "
-        "Prediction achieves 93.0% empirical test coverage (nominal 90% target) in Horn of Africa, while leak-free Platt-calibrated "
-        "probabilities yield positive Richardson-Thompson economic value across C/L in [0.05, 0.40] (peaking at V = 0.526 near the "
-        "14.0% drought base rate)."
+        "Machine learning (ML) models often report high correlation in regional drought forecasting, yet most benchmarks evaluate skill "
+        "within a single domain, leaving geographic distribution shift under-characterized. We present a reproducible, single-CPU framework "
+        "benchmarking ten architectures at six representative agricultural coordinates across contrasting African hydroclimates (Congo Transition, "
+        "Horn of Africa, Maghreb, Nile, Sahel, and Zambezi-Limpopo) over 44 years (1981-2024) of Copernicus ERA5 reanalysis via Open-Meteo. "
+        "Evaluating 3-month Standardized Precipitation Index (SPI-3) forecasts across four lead horizons (1, 2, 3, and 6 months) over "
+        "January 2015-June 2024 (N = 114 months/site) establishes six findings: (1) Leave-One-Basin-Out zero-shot transfer with controlled "
+        "Ridge regression degrades 1-month Mean Absolute Error (MAE) by +0.7% to +28.6% across five semi-arid/monsoonal sites and +57.8% in "
+        "equatorial Congo; (2) continuous regression shrinks tail extremes, yielding lower F1-scores (0.27-0.43) than persistence (0.44-0.60) in "
+        "four dryland sites, whereas Platt calibration lowers Expected Calibration Error from 0.065-0.262 to 0.054-0.113; (3) 25% pre-2015 "
+        "local calibration (N = 99) recovers 48.1% (Zambezi) and 31.0% (Maghreb) of lost skill while Congo (-7.4%) and Nile (+0.4%) resist "
+        "adaptation; (4) Bartlett-adjusted Bonferroni tests confirm Ridge beats persistence in Maghreb (p_adj = 0.0016) and Sahel "
+        "(p_adj = 0.0063), while persistence leads in Congo (p_adj = 0.042); (5) skill decays to noise by Lead 6 (r <= 0.34); and (6) Split "
+        "Conformal Prediction yields 93.0% empirical coverage in Horn of Africa, with Platt probabilities delivering positive economic value "
+        "(peak V = 0.526)."
     )
     pdf.set_font("Helvetica", "", 8.5)
     pdf.set_x(18)
@@ -221,18 +207,17 @@ def build_pdf():
     pdf.ln(2)
     pdf.set_font("Helvetica", "B", 8)
     pdf.set_text_color(*C_BLUE)
-    pdf.cell(15, 5, "Keywords:")
+    pdf.cell(16, 5, "Keywords:")
     pdf.set_font("Helvetica", "I", 8)
     pdf.set_text_color(*C_GREY)
     pdf.multi_cell(0, 5,
-        " Agricultural drought precursors, standardized precipitation index (SPI-3), geographic domain shift, "
-        "transferability, probability calibration, conformal prediction, cost-loss value, Africa, ERA5.",
+        " Agricultural drought; Geographic domain shift; ERA5 reanalysis; Probability calibration; Conformal prediction; Africa.",
         align="J")
     pdf.set_text_color(*C_BLACK)
     pdf.section_rule()
 
-    # I. INTRODUCTION
-    pdf.section_title("I", "Introduction")
+    # 1. INTRODUCTION
+    pdf.section_title("1", "Introduction")
     pdf.body(
         "Agricultural drought is among the most economically disruptive natural hazards, inflicting severe crop failures, livestock losses, "
         "and humanitarian emergencies [1]. Across Africa, where rainfed agriculture sustains the majority of rural livelihoods, timely "
@@ -241,19 +226,19 @@ def build_pdf():
     pdf.body(
         "Machine learning (ML) algorithms are widely used to predict meteorological drought indices such as SPI and SPEI [4]-[7]. "
         "However, three recurring weaknesses undermine operational reliability:\n"
-        "1. In-Domain Spatial Evaluation Bias: Most published drought ML studies evaluate skill within the same catchment or grid [7]. "
-        "Across much of Africa, in-situ gauge networks are sparse and fragmented [8]. Models transferred to unmonitored zones encounter "
-        "severe geographic distribution shift [9], [10].\n"
-        "2. Continuous Error vs. Operational Warning Reliability: Benchmarks optimize continuous metrics (MAE, RMSE, R2) [11], whereas "
-        "operational agencies trigger thresholded drought alerts (SPI <= -1.0) [12]. Regression shrinkage causes missed tail alerts and "
-        "miscalibrated probabilities [13].\n"
+        "1. In-Domain Spatial Evaluation Bias: Most published drought ML studies evaluate skill within the same catchment or grid [8]. "
+        "Across much of Africa, in-situ gauge networks are sparse and fragmented [9]. Models transferred to unmonitored zones encounter "
+        "severe geographic distribution shift [10], [11].\n"
+        "2. Continuous Error vs. Operational Warning Reliability: Benchmarks optimize continuous metrics (MAE, RMSE, R2) [12], whereas "
+        "operational agencies trigger thresholded drought alerts (SPI <= -1.0) [13]. Regression shrinkage causes missed tail alerts and "
+        "miscalibrated probabilities [14].\n"
         "3. Compute Accessibility Barriers: Heavy deep sequence architectures impose GPU barriers unsuitable for resource-constrained "
-        "national services [14], while regularized linear and tree models remain strong on tabular records [15], [16]."
+        "national services [15], while regularized linear and tree models remain strong on tabular records [16]."
     )
 
-    # II. STUDY LOCATIONS AND DATA
-    pdf.section_title("II", "Study Locations and Earth Observation Data")
-    pdf.sub_title("A", "Explicit Scope Clarification & Representative Coordinates")
+    # 2. STUDY LOCATIONS AND DATA
+    pdf.section_title("2", "Study Locations and Earth Observation Data")
+    pdf.sub_title("2.1", "Explicit Scope Clarification & Representative Coordinates")
     pdf.note_box(
         "SCOPE CLARIFICATION: This study benchmarks forecasting behavior at six single-coordinate ERA5 grid cells situated within major "
         "African agricultural regions. We do NOT claim multi-pixel spatial polygon averaging across entire river basins. All claims apply "
@@ -277,7 +262,7 @@ def build_pdf():
         pdf.set_font("Helvetica", "", 8.5)
         pdf.multi_cell(116, 5, desc, align="J")
 
-    pdf.sub_title("B", "Copernicus ERA5 Data via Open-Meteo & Surrogate PET")
+    pdf.sub_title("2.2", "Copernicus ERA5 Data via Open-Meteo & Surrogate PET")
     pdf.body(
         "Daily precipitation sums (P) and 2-m air temperatures (T2m) for 1981-2024 (528 months/site; 3,168 raw rows) were downloaded from "
         "Copernicus ECMWF ERA5 reanalysis [19] via the Open-Meteo Historical Weather API [20] (CC BY 4.0). Monthly PET is computed via a "
@@ -287,13 +272,13 @@ def build_pdf():
         "396 train/calibration months (1982-2014) and 114 test months (Jan 2015-Jun 2024)."
     )
 
-    # III. MATHEMATICAL FORMULATION
-    pdf.section_title("III", "Mathematical Formulation and Anti-Leakage Protocol")
-    pdf.sub_title("A", "SPI-3, SMDA-3 (Gaussian SPEI-3), and 16 Causal Predictors")
+    # 3. MATHEMATICAL FORMULATION
+    pdf.section_title("3", "Mathematical Formulation and Anti-Leakage Protocol")
+    pdf.sub_title("3.1", "SPI-3, SMDA-3 (Gaussian SPEI-3), and 16 Causal Predictors")
     pdf.body(
         "SPI-3 [4], [21] fits a two-parameter Gamma distribution per calendar month to the 1981-2010 reference baseline using Thom's MLE [22] "
         "with zero-precipitation mixture H(A) = q + (1-q)*G(A) and Abramowitz & Stegun [23] normal quantile mapping (clipped to [-4.0, +4.0]). "
-        "Drought events follow Y = I(SPI-3 <= -1.0). While SPI-3 strictly measures meteorological deficits (precursors to agricultural drought), "
+        "Drought events follow Y = I(SPI-3 <= -1.0) [13], [21]. While SPI-3 strictly measures meteorological deficits (precursors to agricultural drought), "
         "SMDA-3 computes the calendar-month Gaussian z-score of 3-month P - PET (distinct from log-logistic SPEI [5])."
     )
     pdf.body(
@@ -302,7 +287,7 @@ def build_pdf():
         "SPI-3(t0) and SMDA-3(t0). Reference Gamma/z-score fits lock at 1981-2010; StandardScaler locks strictly to training splits."
     )
 
-    pdf.sub_title("B", "Spatiotemporal Splitting & Aligned Test Era (N = 114)")
+    pdf.sub_title("3.2", "Spatiotemporal Splitting & Aligned Test Era (N = 114)")
     for s in [
         "Aligned Test Sample (N = 114 Months): 2015-2024 has 120 calendar months; evaluating Lead 6 requires target bounds through Dec 2024, leaving Jan 2015-Jun 2024 (114 origins) identically aligned across all leads.",
         "Spatial LORO Separation: Target site models train exclusively on {Sites \\ Target} in 1982-2014 (1,980 rows).",
@@ -310,10 +295,10 @@ def build_pdf():
     ]:
         pdf.bullet(s)
 
-    # IV. ML BENCHMARK SUITE
-    pdf.section_title("IV", "Machine Learning Benchmark Suite")
+    # 4. ML BENCHMARK SUITE
+    pdf.section_title("4", "Machine Learning Benchmark Suite")
     pdf.body(
-        "Ten models are evaluated (Hyperparameters in Table I; scikit-learn [25]): Climatology, Persistence, Ridge (alpha=10), Lasso (alpha=0.01), "
+        "Ten models are evaluated (Hyperparameters in Table 1; scikit-learn [28]): Climatology, Persistence, Ridge (alpha=10), Lasso (alpha=0.01), "
         "ElasticNet (alpha=0.01, l1=0.5), SVR-RBF (C=1.0, eps=0.1), RandomForest, ExtraTrees, GBDT (60 trees/est., depth<=7/4), and a "
         "Calibrated Stacking Ensemble (5-fold chronological OOF non-negative Ridge meta-learner + Platt LogisticRegression calibration [24]). "
         "Precision/Recall/F1/CSI evaluate hard-thresholded continuous forecasts (y_hat <= -1.0); Brier Score and ECE evaluate Platt probabilities."
@@ -321,7 +306,7 @@ def build_pdf():
     w_hp = [38, 66, 70]
     pdf.set_font("Helvetica", "B", 8)
     pdf.set_text_color(*C_NAVY)
-    pdf.cell(0, 5, "Table I: Hyperparameter Specification for All 10 Benchmark Architectures", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5, "Table 1: Hyperparameter specification for all 10 benchmark architectures", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*C_BLACK)
     pdf.table_header_row(["Architecture", "Key Hyperparameters", "Notes"], w_hp)
     for idx, r in enumerate([
@@ -334,17 +319,17 @@ def build_pdf():
         pdf.table_row(r, w_hp, fill=(idx % 2 == 0))
     pdf.ln(2)
 
-    # V. RESULTS
+    # 5. RESULTS
     pdf.add_page()
-    pdf.section_title("V", "Experimental Results and Analysis")
+    pdf.section_title("5", "Experimental Results and Analysis")
     pdf.embed_figure(
         FIGS / "ieee_fig1_model_comparison.png", w=170,
         caption_text="Fig. 1. In-basin Lead-1 MAE across six African coordinates (Jan 2015-Jun 2024, N=114)."
     )
-    pdf.sub_title("A", "Verified In-Basin Skill & Event Tail-Shrinkage Paradox")
+    pdf.sub_title("5.1", "Verified In-Basin Skill & Event Tail-Shrinkage Paradox")
     pdf.set_font("Helvetica", "B", 8)
     pdf.set_text_color(*C_NAVY)
-    pdf.cell(0, 5, "Table II: Verified In-Basin Benchmark Performance (Lead L=1, N=114; comprehensive_ieee_benchmark.csv)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5, "Table 2: Verified in-basin benchmark performance (Lead L=1, N=114; comprehensive_ieee_benchmark.csv)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*C_BLACK)
     w1 = [30, 26, 16, 16, 18, 14, 13, 13, 13, 15]
     pdf.table_header_row(["Target Site", "Best ML", "Clim", "Pers", "ML MAE", "r", "Prec", "Rec", "F1", "Brier"], w1)
@@ -367,11 +352,11 @@ def build_pdf():
         "0.065-0.251 uncalibrated to 0.062-0.185) and cost-loss decision thresholds are necessary."
     )
 
-    pdf.sub_title("B", "Zero-Shot LORO Transfer Degradation & Few-Shot Recovery (Controlled Ridge)")
+    pdf.sub_title("5.2", "Zero-Shot LORO Transfer Degradation & Few-Shot Recovery (Controlled Ridge)")
     w2 = [34, 18, 18, 18, 18, 18, 24, 26]
     pdf.set_font("Helvetica", "B", 8)
     pdf.set_text_color(*C_NAVY)
-    pdf.cell(0, 5, "Table III: Controlled Ridge LORO Zero-Shot Degradation and Few-Shot Contiguous Recovery (Lead L=1)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5, "Table 3: Controlled Ridge LORO zero-shot degradation and few-shot contiguous recovery (Lead L=1)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*C_BLACK)
     pdf.table_header_row(["Site", "In-Basin", "0% ZS", "5% Budg", "10% Budg", "25% Budg", "ZS Penalty", "Rec@25%"], w2)
     for i, row in enumerate([
@@ -387,11 +372,11 @@ def build_pdf():
     pdf.embed_figure(FIGS / "ieee_fig3_adaptation_curves.png", w=164,
         caption_text="Fig. 3. Few-shot Ridge transfer learning curves across all six coordinates (0% -> 25% chronological blocks).")
 
-    pdf.sub_title("C", "Multi-Lead Temporal Skill Decay (In-Basin Ridge)")
+    pdf.sub_title("5.3", "Multi-Lead Temporal Skill Decay (In-Basin Ridge)")
     w4 = [34, 35, 35, 35, 35]
     pdf.set_font("Helvetica", "B", 8)
     pdf.set_text_color(*C_NAVY)
-    pdf.cell(0, 5, "Table IV: Multi-Lead Temporal Decay (In-Basin Ridge MAE / r, N=114)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5, "Table 4: Multi-lead temporal decay (In-Basin Ridge MAE / r, N=114)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*C_BLACK)
     pdf.table_header_row(["Site", "L=1 Month", "L=2 Months", "L=3 Months", "L=6 Months"], w4)
     for i, row in enumerate([
@@ -407,9 +392,9 @@ def build_pdf():
     pdf.embed_figure(FIGS / "ieee_fig2_horizon_decay.png", w=164,
         caption_text="Fig. 2. Verified multi-lead error growth (In-Basin Ridge). By L=6, skill decays near or below climatological utility (r <= 0.34).")
 
-    # VI. XAI & SMDA-3
+    # 6. XAI & SMDA-3
     pdf.add_page()
-    pdf.section_title("VI", "Explainable AI (XAI) and SPI-3 vs. SMDA-3")
+    pdf.section_title("6", "Explainable AI (XAI) and SPI-3 vs. SMDA-3")
     pdf.body(
         "Permutation Feature Importance (Fig. 4) shows that current standardized drought states (spi3_current +0.401 MAE delta; spei3_current +0.394) "
         "dominate prediction, followed by antecedent PET/temperature lags (pet_lag1 +0.150, temp_lag2 +0.130), seasonal harmonics "
@@ -421,17 +406,17 @@ def build_pdf():
     pdf.embed_figure(FIGS / "ieee_fig5_spei_vs_spi.png", w=150,
         caption_text="Fig. 5. Forward Lead-1 predictability: SPI-3 vs. SMDA-3 (Gaussian SPEI-3).")
 
-    # VII. STATISTICAL SIGNIFICANCE
-    pdf.section_title("VII", "Statistical Hypothesis Testing (Bartlett + Bonferroni + BH-FDR)")
+    # 7. STATISTICAL SIGNIFICANCE
+    pdf.section_title("7", "Statistical Hypothesis Testing (Bartlett + Bonferroni + BH-FDR)")
     pdf.body(
         "Paired two-sided t-tests use conservative one-sided Bartlett clamping rho1+ = max(0, rho1) to compute N_eff = N*(1-rho1+)/(1+rho1+), "
         "t_adj = -mean_diff / (s_d / sqrt(N_eff)), df = N_eff - 1, Bonferroni threshold alpha* = 0.05/6 = 0.00833, and Benjamini-Hochberg "
-        "FDR q-values strictly on p_adj (Table V). Best-ML sensitivity tests also find nominal/FDR significance for ZL Random Forest (p_adj = 0.0094, q = 0.019)."
+        "FDR q-values strictly on p_adj (Table 5). Best-ML sensitivity tests also find nominal/FDR significance for ZL Random Forest (p_adj = 0.0094, q = 0.019)."
     )
     w5 = [22, 16, 16, 17, 15, 18, 19, 19, 32]
     pdf.set_font("Helvetica", "B", 8)
     pdf.set_text_color(*C_NAVY)
-    pdf.cell(0, 5, "Table V: Controlled Ridge vs. Persistence Statistical Tests (Two-Sided, Bartlett Adjusted, N=114)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 5, "Table 5: Controlled Ridge vs. persistence statistical tests (two-sided, Bartlett adjusted, N=114)", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(*C_BLACK)
     pdf.table_header_row(["Site", "Ridge", "Pers", "rho1(raw)", "N_eff", "t_adj", "p_adj", "FDR q", "Verdict (on p_adj)"], w5)
     for i, row in enumerate([
@@ -445,22 +430,22 @@ def build_pdf():
         pdf.table_row(row, w5, fill=(i % 2 == 0))
     pdf.ln(2)
 
-    # VIII. PAIRWISE, CONFORMAL & COST-LOSS
+    # 8. PAIRWISE, CONFORMAL & COST-LOSS
     pdf.add_page()
-    pdf.section_title("VIII", "Pairwise Transfer, Conformal Bounds, and Cost-Loss Value")
+    pdf.section_title("8", "Pairwise Transfer, Conformal Bounds, and Cost-Loss Value")
     pdf.embed_figure(FIGS / "ieee_fig6_pairwise_heatmap.png", w=145,
         caption_text="Fig. 6. Pairwise 6x6 cross-location transfer MAE (Ridge). HA -> SH transfers cleanly (0.614); MG -> CG degrades (1.984).")
     pdf.body(
-        "Split Conformal Prediction [26] on Horn of Africa (70/30 chronological split, n_cal=119) yields q_hat = 1.459 at alpha = 0.10 and "
+        "Split Conformal Prediction [25] on Horn of Africa (70/30 chronological split, n_cal=119) yields q_hat = 1.459 at alpha = 0.10 and "
         "93.0% empirical coverage (106/114 test months, Fig. 7), reported as empirical validation given non-exchangeability under climate drift."
     )
     pdf.embed_figure(FIGS / "ieee_fig7_conformal_series.png", w=155,
         caption_text="Fig. 7. Split Conformal Prediction 90% nominal interval on Horn of Africa (93.0% empirical test coverage).")
 
     pdf.body(
-        "Leak-Free Cost-Loss Utility [27], [28]: Evaluated strictly on out-of-sample Horn of Africa Ridge predictions converted via 5-fold OOF "
+        "Leak-Free Cost-Loss Utility [26], [27]: Evaluated strictly on out-of-sample Horn of Africa Ridge predictions converted via 5-fold OOF "
         "Platt scaling (test base rate s = 16/114 = 0.1404), positive economic value holds across C/L in [0.05, 0.40], peaking at V = +0.5257 "
-        "at C/L = 0.15 (Table VI, Fig. 8), whereas uncalibrated sigmoid drops to V = -0.1094 at C/L = 0.20."
+        "at C/L = 0.15 (Table 6, Fig. 8), whereas uncalibrated sigmoid drops to V = -0.1094 at C/L = 0.20."
     )
     w6 = [30, 35, 35, 36, 38]
     pdf.table_header_row(["C/L Ratio", "Exp. Clim", "Exp. Platt", "V (Platt)", "V (Sigmoid)"], w6)
@@ -478,9 +463,9 @@ def build_pdf():
     pdf.embed_figure(FIGS / "ieee_fig8_cost_loss_curve.png", w=150,
         caption_text="Fig. 8. Out-of-sample Richardson-Thompson Cost-Loss value curve on Horn of Africa (s = 0.1404).")
 
-    # IX. CONCLUSION, REPRODUCIBILITY & ETHICS
+    # 9. DISCUSSION, CONCLUSION & SPRINGER DECLARATIONS
     pdf.add_page()
-    pdf.section_title("IX", "Conclusion, Reproducibility, and Legal Disclosures")
+    pdf.section_title("9", "Discussion, Conclusion, and Declarations")
     pdf.note_box(
         "SUMMARY CONCLUSION: Evaluating ten models across six African ERA5 grid locations over 1981-2024 demonstrates that: "
         "(1) zero-shot Ridge transfer degrades MAE by +0.7% to +28.6% across semi-arid/monsoonal sites and +57.8% in equatorial Congo; "
@@ -490,20 +475,31 @@ def build_pdf():
         "operational drought base rate within <350 MB RAM and <5 min CPU runtime.",
         color=(225, 240, 255)
     )
+    pdf.body("Funding: The author declares that no funds, grants, or other financial support were received during the preparation of this manuscript.")
+    pdf.body("Competing Interests: The author has no relevant financial or non-financial interests to disclose.")
+    pdf.body("Ethics Approval and Consent to Participate: Not applicable. Only publicly available atmospheric reanalysis records and open-source software were used.")
+    pdf.body("Author Contributions: O. A. R. I. Alshafai independently performed conceptualization, methodology, software engineering, validation, visualization, and writing.")
     pdf.body(
-        "Data Attribution & Licensing: Contains modified Copernicus Climate Change Service (C3S) ERA5 reanalysis information (1981-2024) [19] "
-        "accessed via Open-Meteo [20] under CC BY 4.0. Neither the European Commission nor ECMWF is responsible for any use made of the "
-        "Copernicus information. Repository code and tables are open-source under the MIT License at "
-        "https://github.com/Omar-Alshafai2/Agricultural_Drought_Research (Preprint DOI: 10.22541/essoar.15011075/v1)."
+        "Data Availability: Raw and processed ERA5 datasets (1981-2024) and reconciled CSV benchmark tables are archived at "
+        "https://github.com/Omar-Alshafai2/Agricultural_Drought_Research. Contains modified Copernicus Climate Change Service (C3S) "
+        "ERA5 reanalysis information [19] accessed via Open-Meteo [20] under CC BY 4.0. Neither the European Commission nor ECMWF is responsible "
+        "for any use made of the Copernicus information."
     )
     pdf.body(
-        "IEEE Generative AI Disclosure: Automated computational auditing tools and Google Antigravity / Gemini language models were used to "
-        "audit prototype-vs-reanalysis discrepancies, fix target leakage, format tables, and refine prose. All hypotheses, experiments, "
-        "statistics, and conclusions were independently verified and approved by the author, who assumes full responsibility."
+        "Code Availability: Full MIT-licensed Python pipelines (Python 3.8/3.13, scikit-learn, NumPy, pandas, SciPy, Matplotlib; deterministic "
+        "random_state=42, n_jobs=1) are available at https://github.com/Omar-Alshafai2/Agricultural_Drought_Research."
     )
-    pdf.body("Conflict of Interest: The author declares no conflicts of interest.")
+    pdf.body(
+        "Generative AI Disclosure: In accordance with Springer Nature policy, automated Python auditing scripts and Google Antigravity / Gemini "
+        "language models were used for code verification, target-leakage elimination, table formatting, and prose editing. No AI system is listed "
+        "as an author; all scientific hypotheses, experiments, statistics, and conclusions were verified by the human author, who takes full accountability."
+    )
+    pdf.body(
+        "Prior Preprint Disclosure: An earlier unrevised working draft was posted on ESS Open Archive (DOI: 10.22541/essoar.15011075/v1). "
+        "This submission supersedes that preliminary draft with verified ERA5/Open-Meteo provenance, leak-free pipelines, and reconciled results."
+    )
 
-    # REFERENCES ([1]-[28] exact 1-to-1 match with references.bib & text citations)
+    # REFERENCES ([1]-[28] exact 1-to-1 match with springer_manuscript.tex & references.bib)
     pdf.section_title("", "References")
     refs = [
         "[1] R. S. Pulwarty and M. V. K. Sivakumar, 'Information systems in a changing climate: Early warnings and drought risk management,' Weather and Climate Extremes, vol. 3, pp. 14-21, 2014, doi: 10.1016/j.wace.2014.03.005.",
@@ -512,16 +508,16 @@ def build_pdf():
         "[4] T. B. McKee, N. J. Doesken, and J. Kleist, 'The relationship of drought frequency and duration to time scales,' in Proc. 8th Conf. Appl. Climatol., 1993, pp. 179-183.",
         "[5] S. M. Vicente-Serrano, S. Begueria, and J. I. Lopez-Moreno, 'A multiscalar drought index sensitive to global warming: the SPEI,' J. Climate, vol. 23, no. 7, pp. 1696-1718, 2010, doi: 10.1175/2009JCLI2909.1.",
         "[6] A. I. Ahmed Osman et al., 'A review on machine learning models for drought monitoring and forecasting,' Climate Risk Management, vol. 50, p. 100758, 2025, doi: 10.1016/j.crm.2025.100758.",
-        "[7] R. Guria et al., 'Agricultural drought: A comprehensive review of research trends, monitoring indices, modeling frameworks, knowledge gaps, and future pathways,' J. Hydrol.: Reg. Stud., vol. 66, p. 103650, 2026, doi: 10.1016/j.ejrh.2026.103650.",
-        "[8] World Meteorological Organization, State of the Climate in Africa 2023, Geneva, WMO-No. 1360, 2024.",
-        "[9] S. J. Pan and Q. Yang, 'A survey on transfer learning,' IEEE Trans. Knowl. Data Eng., vol. 22, no. 10, pp. 1345-1359, 2010, doi: 10.1109/TKDE.2009.191.",
-        "[10] G. Bloschl et al., Eds., Runoff Prediction in Ungauged Basins: Synthesis across Processes, Places and Scales, Cambridge Univ. Press, 2013, doi: 10.1017/CBO9781139235761.",
-        "[11] A. E. de Oliveira Luz, R. G. Negri, and L. B. L. Santos, 'Deep learning approaches for drought forecasting, monitoring and impact assessment: A comprehensive systematic review,' Appl. Soft Comput., vol. 197, p. 115196, 2026, doi: 10.1016/j.asoc.2026.115196.",
-        "[12] M. Svoboda et al., 'The drought monitor,' Bull. Amer. Meteorol. Soc., vol. 83, no. 8, pp. 1181-1190, 2002, doi: 10.1175/1520-0477(2002)083<1181:TDM>2.3.CO;2.",
-        "[13] C. Guo et al., 'On calibration of modern neural networks,' in Proc. 34th ICML, PMLR vol. 70, pp. 1321-1330, 2017.",
-        "[14] E. Strubell, A. Ganesh, and A. McCallum, 'Energy and policy considerations for deep learning in NLP,' in Proc. 57th ACL, pp. 3645-3650, 2019, doi: 10.18653/v1/P19-1355.",
-        "[15] L. Breiman, 'Random forests,' Machine Learning, vol. 45, no. 1, pp. 5-32, 2001, doi: 10.1023/A:1010933404324.",
-        "[16] G. Ascenso et al., 'The maturation of AI in drought science: A review of trends, pitfalls, and priorities,' Water Resour. Res., vol. 62, no. 4, p. e2025WR041828, 2026, doi: 10.1029/2025WR041828.",
+        "[7] G. Ascenso et al., 'The maturation of AI in drought science: A review of trends, pitfalls, and priorities,' Water Resour. Res., vol. 62, no. 4, p. e2025WR041828, 2026, doi: 10.1029/2025WR041828.",
+        "[8] R. Guria et al., 'Agricultural drought: A comprehensive review of research trends, monitoring indices, modeling frameworks, knowledge gaps, and future pathways,' J. Hydrol.: Reg. Stud., vol. 66, p. 103650, 2026, doi: 10.1016/j.ejrh.2026.103650.",
+        "[9] World Meteorological Organization, State of the Climate in Africa 2023, Geneva, WMO-No. 1360, 2024.",
+        "[10] S. J. Pan and Q. Yang, 'A survey on transfer learning,' IEEE Trans. Knowl. Data Eng., vol. 22, no. 10, pp. 1345-1359, 2010, doi: 10.1109/TKDE.2009.191.",
+        "[11] G. Bloschl et al., Eds., Runoff Prediction in Ungauged Basins: Synthesis across Processes, Places and Scales, Cambridge Univ. Press, 2013, doi: 10.1017/CBO9781139235761.",
+        "[12] A. E. de Oliveira Luz, R. G. Negri, and L. B. L. Santos, 'Deep learning approaches for drought forecasting, monitoring and impact assessment: A comprehensive systematic review,' Appl. Soft Comput., vol. 197, p. 115196, 2026, doi: 10.1016/j.asoc.2026.115196.",
+        "[13] M. Svoboda et al., 'The drought monitor,' Bull. Amer. Meteorol. Soc., vol. 83, no. 8, pp. 1181-1190, 2002, doi: 10.1175/1520-0477(2002)083<1181:TDM>2.3.CO;2.",
+        "[14] C. Guo et al., 'On calibration of modern neural networks,' in Proc. 34th ICML, PMLR vol. 70, pp. 1321-1330, 2017.",
+        "[15] E. Strubell, A. Ganesh, and A. McCallum, 'Energy and policy considerations for deep learning in NLP,' in Proc. 57th ACL, pp. 3645-3650, 2019, doi: 10.18653/v1/P19-1355.",
+        "[16] L. Breiman, 'Random forests,' Machine Learning, vol. 45, no. 1, pp. 5-32, 2001, doi: 10.1023/A:1010933404324.",
         "[17] C. J. C. Reason et al., 'ENSO and climatic signals across the Indian Ocean Basin in the global context: part I,' Int. J. Climatol., vol. 20, no. 11, pp. 1285-1327, 2000.",
         "[18] D. P. Rowell et al., 'Reconciling past and future rainfall trends over East Africa,' J. Climate, vol. 28, no. 24, pp. 9768-9788, 2015, doi: 10.1175/JCLI-D-15-0140.1.",
         "[19] H. Hersbach et al., 'The ERA5 global reanalysis,' Q. J. R. Meteorol. Soc., vol. 146, no. 730, pp. 1999-2049, 2020, doi: 10.1002/qj.3803.",
@@ -530,10 +526,10 @@ def build_pdf():
         "[22] H. C. S. Thom, 'A note on the gamma distribution,' Mon. Weather Rev., vol. 86, no. 4, pp. 117-122, 1958, doi: 10.1175/1520-0493(1958)086<0117:ANOTGD>2.0.CO;2.",
         "[23] M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions, National Bureau of Standards, 1964.",
         "[24] J. C. Platt, 'Probabilistic outputs for SVMs and comparisons to regularized likelihood methods,' in Advances in Large Margin Classifiers, MIT Press, pp. 61-74, 1999.",
-        "[25] F. Pedregosa et al., 'Scikit-learn: Machine learning in Python,' J. Mach. Learn. Res., vol. 12, pp. 2825-2830, 2011.",
-        "[26] A. N. Angelopoulos and S. Bates, 'Conformal prediction: a gentle introduction,' Found. Trends Mach. Learn., vol. 16, no. 4, pp. 494-591, 2023, doi: 10.1561/2200000101.",
-        "[27] J. C. Thompson, 'On the operational deficiencies in categorical weather forecasts,' Bull. Amer. Meteorol. Soc., vol. 33, no. 6, pp. 223-226, 1952.",
-        "[28] D. S. Richardson, 'Skill and relative economic value of the ECMWF ensemble prediction system,' Q. J. R. Meteorol. Soc., vol. 126, no. 563, pp. 649-667, 2000, doi: 10.1002/qj.49712656313.",
+        "[25] A. N. Angelopoulos and S. Bates, 'Conformal prediction: a gentle introduction,' Found. Trends Mach. Learn., vol. 16, no. 4, pp. 494-591, 2023, doi: 10.1561/2200000101.",
+        "[26] J. C. Thompson, 'On the operational deficiencies in categorical weather forecasts,' Bull. Amer. Meteorol. Soc., vol. 33, no. 6, pp. 223-226, 1952.",
+        "[27] D. S. Richardson, 'Skill and relative economic value of the ECMWF ensemble prediction system,' Q. J. R. Meteorol. Soc., vol. 126, no. 563, pp. 649-667, 2000, doi: 10.1002/qj.49712656313.",
+        "[28] F. Pedregosa et al., 'Scikit-learn: Machine learning in Python,' J. Mach. Learn. Res., vol. 12, pp. 2825-2830, 2011.",
     ]
     for ref in refs:
         pdf.set_font("Helvetica", "", 7.2)

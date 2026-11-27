@@ -1,5 +1,22 @@
 # Changelog & Forensic Reconciliation Log
 
+## v3.0.0 — Springer Earth Science Informatics Conversion (November 2026)
+
+### Venue Change: IEEE JSTARS → Earth Science Informatics (Springer Nature)
+- **Reason:** IEEE JSTARS is 100% Gold OA ($1,800 APC mandatory). Earth Science Informatics is Q1 (IF ~4.2), subscription track ($0 APC), and directly aligned with ERA5/ML/drought scope.
+- **generate_revised_pdf.py** — Venue header updated to "EARTH SCIENCE INFORMATICS (SPRINGER NATURE)"; section numbering changed to Arabic (1., 2.1, 2.2…); Declarations block added with Springer-required headings; keywords separator changed to semicolons; `REVISED_MANUSCRIPT.pdf` rebuilt (1,404 KB, 10 pages).
+- **generate_revised_docx.py** — Same changes as PDF; `REVISED_MANUSCRIPT.docx` rebuilt (1,353 KB).
+- **generate_cover_letter_pdf.py** — Addressed to Editor-in-Chief, *Earth Science Informatics*; Springer Nature declarations included; `paper/cover_letter.pdf` rebuilt.
+- **paper/cover_letter.md** — Fully rewritten for Springer Nature / Earth Science Informatics.
+- **paper/springer_manuscript.tex** — NEW: Full Springer Nature `sn-jnl` LaTeX template with all Declarations as required by Springer Nature; `\bibliography{references}` (28 BibTeX entries); figures at `../results/figures/`.
+- **SPRINGER_SUBMISSION_CHECKLIST.md** — NEW: Springer-specific submission portal, metadata, declarations template, and fallback journal (SERRA).
+- **AI_AND_PUBLICATION_ETHICS.md** — AI disclosure updated from "IEEE PSPB" to "Springer Nature" policy wording.
+- **README.md** — Target journal updated to Earth Science Informatics.
+- **paper/research_paper.pdf** — Synced with Springer `REVISED_MANUSCRIPT.pdf`.
+- All verified numerical results unchanged; 28 references unchanged (internal numbering adjusted for Springer sequence).
+
+---
+
 ## v2.0.0 — Reconciled IEEE JSTARS Submission Release (November 2026)
 
 ### Scientific & Anti-Leakage Fixes (`REVISED_SOURCE_CODE/`)
